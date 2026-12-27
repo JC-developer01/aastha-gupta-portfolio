@@ -1,0 +1,252 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/instrument-sans';
+import '../styles/site.css';
+import portrait from '../assets/portrait.jpg';
+import session from '../assets/fellowship-session.jpg';
+import speaking from '../assets/fellowship-speaking.jpg';
+import cohort from '../assets/cohort-activity.jpg';
+import peer from '../assets/peer-session.jpg';
+import rally from '../assets/rally.jpg';
+import { contact, weights, reports, hallmarks, journey, roles, competitions, sports, certifications, skills } from '../data/profile';
+
+const startOn = 2; // weights already on the pan when the page opens
+const description =
+  'Aastha Gupta is a B.Com student at Christ University, Bengaluru. Read her company analyses of DMart vs Trent and Titan vs Kalyan.';
+const researchTitle = 'Mapping Differences in the Use of Financial Services Across Socio-Economic Strata';
+const closing = 'Have a company worth weighing?';
+const lit = [5, 11, 2, 8, 13, 0, 9, 4, 12, 6]; // one chosen dot in each row of 14
+const tape = skills.filter((g) => g.group !== 'Languages').map((g) => g.items.split(', '));
+const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b)) * 100;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aastha Gupta: commerce student and company analyst</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Aastha Gupta" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <meta name="theme-color" content="#e7ede9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#reports">Skip to reports</a>
+    <nav class="nav wrap" aria-label="Main">
+      <a href="#reports">Reports</a>
+      <a href="#journey">Journey</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+      <section class="hero wrap" id="top">
+        <div class="rig" data-rig>
+          <div class="beam" data-beam>
+            <h1><span>Aastha</span> <span>Gupta</span></h1>
+            <div class="bar" aria-hidden="true"></div>
+          </div>
+
+          <div class="hang hang-l" data-hang="l">
+            <svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 100 50 0 98 100" /></svg>
+            <div class="load">
+              <Image src={portrait} alt="Aastha Gupta, smiling, in a red shirt in front of leafy plants" widths={[320, 560, 800]} sizes="(max-width: 800px) 42vw, 300px" loading="eager" fetchpriority="high" class="portrait" />
+            </div>
+            <div class="dish" aria-hidden="true"></div>
+          </div>
+
+          <div class="stand">
+            <div class="post" aria-hidden="true"></div>
+            <div class="plinth">
+              <p>I’m a commerce student at Christ University, Bengaluru. I take companies apart to see what they earn, what they keep, and whether the price makes sense.</p>
+              <a class="btn" href="#reports">Read my reports</a>
+            </div>
+          </div>
+
+          <div class="hang hang-r" data-hang="r">
+            <svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 100 50 0 98 100" /></svg>
+            <div class="load stack" data-pan>
+              {weights.slice(0, startOn).map((w, i) => (
+                <button class="weight" data-i={i} style={`--w:${100 - i * 8}%`} aria-pressed="true"><b>{w.mark}</b><span>{w.text}</span></button>
+              ))}
+            </div>
+            <div class="dish" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="bench">
+          <p data-status aria-live="polite">Two of five weights are on. Add the rest to level the beam.</p>
+          <div class="tray" data-tray>
+            {weights.slice(startOn).map((w, i) => (
+              <button class="weight" data-i={i + startOn} style={`--w:${100 - (i + startOn) * 8}%`} aria-pressed="false"><b>{w.mark}</b><span>{w.text}</span></button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="reports" id="reports">
+        <div class="wrap">
+          <header class="reports-head">
+            <h2 data-molten>The Assay</h2>
+            <p>An assay tests what a metal is really worth. I do the same with companies, two at a time, in interactive reports you can adjust yourself.</p>
+          </header>
+          <div class="issues">
+            {reports.map((r) => (
+              <article class="issue" data-issue style={`--a:${r.a.color};--b:${r.b.color}`}>
+                <h3><span class="ca">{r.a.name}</span> <i>vs</i> <span class="cb">{r.b.name}</span></h3>
+                <p class="q">{r.question}</p>
+                <div class="chart" data-chart={JSON.stringify(r.measures)}>
+                  <div class="tabs" role="group" aria-label={`${r.a.name} and ${r.b.name}: choose a measure`}>
+                    {r.measures.map((m, i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{m.label}</button>)}
+                  </div>
+                  <p class="sr" data-say aria-live="polite"></p>
+                  <div class="bars">
+                    <div class="line"><span>{r.a.name}</span><div class="track"><div class="fill fa" style={`width:${pct(r.measures[0].a, r.measures[0])}%`}></div></div><b>{r.measures[0].at}</b></div>
+                    <div class="line"><span>{r.b.name}</span><div class="track"><div class="fill fb" style={`width:${pct(r.measures[0].b, r.measures[0])}%`}></div></div><b>{r.measures[0].bt}</b></div>
+                  </div>
+                </div>
+                <p class="finding">{r.finding}</p>
+                <a class="btn btn-light" href={`/reports/${r.slug}.html`}>Open {r.a.name} vs {r.b.name}</a>
+                <p class="inside">{r.inside}</p>
+              </article>
+            ))}
+          </div>
+          <p class="note">FY26 figures as published in each report, where sources and methods are listed. Student analysis, not investment advice.</p>
+        </div>
+      </section>
+
+      <section class="wrap block">
+        <h2>Hallmarks</h2>
+        <p class="lede">Gold gets stamped once it passes the test. These are mine so far.</p>
+        <ul class="marks">
+          {hallmarks.map((h) => (
+            <li>
+              <div class={`punch ${h.shape}`} data-punch><span>{h.mark}</span></div>
+              <div><h3>{h.title}</h3><p>{h.text}</p></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="route" id="journey" data-route>
+        <div class="route-pin" data-pin>
+          <h2 class="wrap">Three cities, one ledger</h2>
+          <div class="route-view">
+            <ol class="ledger wrap" data-track>
+              {journey.map((j) => (
+                <li>
+                  <span class="years">{j.years}</span>
+                  <div class="where"><h3>{j.place}</h3><p>{j.school}</p></div>
+                  <ul>{j.entries.map((e) => <li>{e}</li>)}</ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="rail" data-rail aria-hidden="true"><div class="rail-fill" data-rail-fill></div><div class="coin" data-coin><span>R</span></div></div>
+        </div>
+      </section>
+
+      <section class="lead" id="leadership">
+        <div class="wrap">
+          <h2>In front of the room</h2>
+
+          <div class="feature">
+            <div class="frame" data-frame><Image src={session} alt="Aastha holding up handouts while leading a Millennium Fellowship session in a classroom" widths={[480, 800, 1200]} sizes="(max-width: 800px) 92vw, 58vw" /></div>
+            <div>
+              <h3>Campus Director, Millennium Fellowship</h3>
+              <p>I coordinate Yeshwanthpur Cohort A for the Class of 2026, run by the Millennium Campus Network and United Nations Academic Impact.</p>
+              <p class="stat"><b>5,500+</b> fellows chosen from 76,000+ applicants across 170 nations</p>
+              <svg class="odds" data-odds viewBox="0 0 280 200" role="img" aria-label="About 1 in 14 applicants became a fellow">
+                {lit.map((on, y) => Array.from({ length: 14 }, (_, x) => <circle cx={10 + x * 20} cy={10 + y * 20} r="6" class={x === on ? 'on' : ''} />))}
+              </svg>
+              <p class="sub">About 1 in 14 applicants</p>
+            </div>
+          </div>
+          <div class="pair">
+            <div class="frame" data-frame><Image src={speaking} alt="Aastha gesturing as she speaks to students during a fellowship session" widths={[400, 800]} sizes="(max-width: 800px) 92vw, 44vw" /></div>
+            <div class="frame" data-frame><Image src={cohort} alt="Students taking part in a group activity during a fellowship session" widths={[400, 800]} sizes="(max-width: 800px) 92vw, 44vw" /></div>
+          </div>
+
+          <div class="feature flip">
+            <div class="frame" data-frame><Image src={peer} alt="Aastha presenting a slide on values and beliefs across the lifespan to a class" widths={[480, 800, 1200]} sizes="(max-width: 800px) 92vw, 58vw" /></div>
+            <div>
+              <h3>Peer Educator, Centre for Counselling and Health Services</h3>
+              <p>I take psycho-education sessions for classes at Christ University, and joined the centre’s mental health rally.</p>
+            </div>
+          </div>
+          <figure class="rally">
+            <div class="frame" data-wide><Image src={rally} alt="Students and staff at the mental health rally, holding signs reading Care for all, stronger we stand" widths={[600, 1000, 1600]} sizes="(max-width: 1240px) 94vw, 1180px" /></div>
+            <figcaption>The mental health rally at Christ University</figcaption>
+          </figure>
+
+          <dl class="roles">
+            {roles.map((r) => <div><dt>{r.role}</dt><dd>{r.org}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <section class="research" data-research>
+        <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="wrap">
+          <p>Research paper, in progress</p>
+          <h2>{researchTitle.split(' ').map((w) => <><span data-word>{w}</span>{' '}</>)}</h2>
+          <p>Who uses which financial products, and who gets left out? I’m using surveys and quantitative research to find out.</p>
+        </div>
+      </section>
+
+      <section class="wrap block arena">
+        <h2>Under pressure</h2>
+        <ul class="bouts">
+          {competitions.map((c) => (
+            <li data-bout><h3>{c.name}</h3><p class="where-at">{c.where}</p><p>{c.text}</p></li>
+          ))}
+        </ul>
+        <h2>Off the books</h2>
+        <ul class="games">
+          {sports.map((s) => (
+            <li data-game={s.sport}>
+              <svg viewBox="0 0 240 130" aria-hidden="true">
+                {s.sport === 'Basketball' && <><path class="ln" d="M214 14v52M214 46h-44" /><path class="ln thin" d="M172 48l7 26h22l7-26" /><circle class="ball" cx="190" cy="108" r="13" /><path class="ln" d="M10 123h220" /></>}
+                {s.sport === 'Swimming' && <><path class="ln thin" d="M10 30h220M10 65h220M10 100h220" stroke-dasharray="7 7" /><path class="ln" d="M226 10v110" /><circle class="lane" cx="164" cy="30" r="9" /><circle class="lane win" cx="212" cy="65" r="11" /><circle class="lane" cx="146" cy="100" r="9" /></>}
+                {s.sport === 'Karate' && <><rect class="belt" x="10" y="48" width="220" height="34" rx="3" /><rect class="stripe" x="176" y="48" width="10" height="34" /><rect class="stripe" x="198" y="48" width="10" height="34" /></>}
+                {s.sport === 'Football' && <><path class="ln thin net" d="M170 34h54v88M170 56h54M170 78h54M170 100h54M188 34v88M206 34v88" /><path class="ln" d="M170 122V34" /><circle class="ball kick" cx="198" cy="108" r="13" /><path class="ln" d="M10 123h220" /></>}
+              </svg>
+              <h3>{s.sport}</h3><p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="tape" aria-hidden="true">
+        {[0, 1].map((r) => (
+          <div class="tape-row" data-tape={r}>
+            {[0, 1, 2].map(() => (r ? [...tape[1], ...tape[2]] : [...tape[0], ...tape[1]]).map((t) => <span>{t}</span>))}
+          </div>
+        ))}
+      </div>
+
+      <section class="wrap block kit">
+        <h2>Tools of the trade</h2>
+        <div class="certs">
+          {certifications.map((c) => <div><h3>{c.name}</h3><p class="sub">{c.by}</p><p>{c.text}</p></div>)}
+        </div>
+        <dl class="skills">
+          {skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
+        </dl>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact">
+      <div class="wrap">
+        <h2 data-drop><span class="sr">{closing}</span><span aria-hidden="true">{closing.split(' ').map((w) => <><span class="w">{[...w].map((c) => <i>{c}</i>)}</span>{' '}</>)}</span></h2>
+        <p><a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <p class="foot"><a href={contact.linkedin} rel="noopener">LinkedIn</a><a href="#top">Back to the top</a><span>Bengaluru, India</span></p>
+      </div>
+    </footer>
+
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>

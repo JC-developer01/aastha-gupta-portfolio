@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Assay: DMart vs Trent</title>
+<meta name="claude:search" content="An interactive financial feature comparing the retail models of DMart and Trent. Readers switch charts on margins, stores, capital and inventory, and run a five-year scenario simulator.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ed;--card:#fff;--ink:#13241f;--mute:#53645e;--line:#c5cec8;--d:#0c7450;--t:#8b2457;--gold:#a67c1e;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b18;--card:#172621;--ink:#e8efea;--mute:#9db0a8;--line:#31453d;--d:#48c493;--t:#e579ab;--gold:#d9b154;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1b18;--card:#172621;--ink:#e8efea;--mute:#9db0a8;--line:#31453d;--d:#48c493;--t:#e579ab;--gold:#d9b154;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Source Serif 4',Georgia,serif}
+main,header,footer,nav{max-width:920px;margin:auto;padding:0 20px}
+h1,h2,h3,button,.big,nav{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+h1{font-size:clamp(44px,9vw,96px);line-height:.98;margin:.3em 0;letter-spacing:-.03em}h2{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:0 0 .4em}h3{margin:0 0 .5em;font-size:22px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding-top:16px;font-size:15px}a{color:inherit}
+header p{font-size:22px;max-width:36em}
+section{padding:52px 0;border-top:1px solid var(--line)}.part{border-top:6px double var(--gold);padding-bottom:0}.part h2{color:var(--gold)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{font-size:15px;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:30px;padding:8px 16px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.panel{background:var(--card);padding:22px;border-radius:6px}.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.big{font-size:42px;font-weight:800;line-height:1.1}.d{color:var(--d)}.t{color:var(--t)}small{color:var(--mute);font-size:14px;line-height:1.45;display:block}
+.row{display:grid;grid-template-columns:100px 1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar{height:26px;background:currentColor;transition:width .5s}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:340px}#grid i{aspect-ratio:1;background:var(--line);transition:background .4s}
+#grid .o{background:var(--mute)}#grid .p{background:var(--c)}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}input[type=range]{width:100%;accent-color:var(--gold)}label{display:block;font-size:15px;margin:12px 0}
+svg{max-width:100%;height:auto;display:block}.street{width:100%;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+h1{text-wrap:balance}nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;max-width:none;justify-content:center;padding:10px 20px;border-bottom:1px solid var(--line)}
+section{scroll-margin-top:90px}.part{padding:36px 0 0}.part+section{padding-top:14px}sup a{text-decoration:none}
+.key span{display:inline-block;margin-right:14px;font-size:14px}.key i{display:inline-block;width:12px;height:12px;margin-right:5px}
+#grid .o{background:var(--gold)}.warn{border-left:4px solid var(--gold);padding-left:10px}
+.sh{height:22px;background:var(--gold);margin:4px 0 10px}
+</style><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head><body>
+<nav><strong>The Assay</strong><a href="#landscape">The landscape</a><a href="#contest">DMart vs Trent</a><a href="#sim">Simulator</a><a href="#verdict">Verdict</a></nav>
+<header>
+<h1>Sell more for less, or differently for more?</h1>
+<p>DMart sells other people’s groceries for a thin slice. Trent designs its own fashion and keeps a fat one. We put both to the test to see which makes the better business.</p>
+<svg class="street" viewBox="0 0 880 150" role="img" aria-label="Illustration of a wide grocery store and a row of small fashion shops">
+<g fill="var(--d)"><path d="M20 50h380v100H20z" opacity=".18"/><path d="M20 30h380v24H20z"/><path d="M50 80h70v70H50zM135 80h70v70h-70zM220 80h70v70h-70zM305 80h70v70h-70z" opacity=".55"/></g>
+<g fill="var(--t)"><path d="M460 60h120v18H460zM600 60h120v18H600zM740 60h120v18H740z"/><path d="M460 78h120v72H460zM600 78h120v72H600zM740 78h120v72H740z" opacity=".18"/><path d="M490 95l18-8h24l18 8-10 16-8-4v36h-24v-36l-8 4zM630 95l18-8h24l18 8-10 16-8-4v36h-24v-36l-8 4zM770 95l18-8h24l18 8-10 16-8-4v36h-24v-36l-8 4z" opacity=".75"/></g></svg>
+</header>
+<main>
+<section class="part" id="landscape"><h2>Part 1. The changing retail landscape</h2></section>
+<section style="border:0"><p>Indian shoppers are moving to organised chains and hunting for value. Those two shifts set up the contest.</p>
+<div class="two"><div class="panel"><h3>A bigger market</h3>2025: ₹90–95 tn<div class="sh" style="width:44%"></div>2035, projected: ₹210–215 tn<div class="sh" style="width:100%"></div><small>BCG and RAI [7]</small></div>
+<div class="panel"><h3>More of it organised</h3>FY20: 12.6%<div class="sh" style="width:12.6%"></div>FY26: 22.9%<div class="sh" style="width:22.9%"></div><small>Share of all retail, including online. Bars are out of 100%. Industry estimate [8]</small></div>
+<div class="panel"><h3>Value fashion leads</h3><div class="big">46%</div>of organised apparel retailers’ revenue. It grew more than twice as fast as other segments over three years.<small>Crisil, sample of 41 retailers [9]</small></div>
+<div class="panel"><h3>Fashion’s momentum</h3>FY26 growth: 15%<div class="sh" style="width:75%"></div>FY27 forecast: 12–13%<div class="sh" style="width:62%;opacity:.55"></div><small>Organised apparel retail revenue [9]. Organised players hold about 41% of all apparel sales [10].</small></div></div>
+<p>The twist is quick commerce, about 10% of online retail in 2025 and possibly 20% by 2030 [7]. It competes for exactly the small grocery top-ups that a big DMart store would like to keep.</p></section>
+
+<section class="part" id="contest"><h2>Part 2. DMart vs Trent</h2></section>
+<section style="border:0"><h3>Two machines for making money</h3><div class="two">
+<div class="panel"><div class="big d">DMart</div>Everyday low prices on groceries, household goods and basic apparel. It mostly owns its large stores and pays suppliers in about a week.<small>Revenue FY26: ₹66,968 cr. Foods 57.9%, non-food FMCG 19.8%, general merchandise and apparel 22.3% [1].</small></div>
+<div class="panel"><div class="big t">Trent</div>Own-label fashion through Westside and value-priced Zudio. It controls design, price and stock, and mostly grows through rented stores.<small>Revenue FY26: ₹19,701 cr. Westside and Zudio are not split out; beauty, innerwear and footwear exceed 20% [2][4].</small></div></div></section>
+
+<section><h2>The ₹100 question</h2><p>Follow ₹100 of sales through each business. Each square is one rupee.</p><div class="tabs" data-g="co"></div>
+<div class="two"><div id="grid"></div><div id="split" aria-live="polite"></div></div></section>
+
+<section><h2>Which margin tells the truth?</h2><div class="tabs" data-g="mg"></div><div id="mb"></div><p id="mt"></p>
+<small>FY26, standalone, Ind AS for both. DMart EBIT is EBITDA of ₹5,255 cr less depreciation of ₹935 cr [1][11]. Trent: ₹3,643 cr less ₹1,316 cr [4].</small></section>
+
+<section><h2>Big boxes, many boxes</h2><div class="tabs" data-g="st"></div><div id="sb"></div><p id="sn"></p><small id="ssn"></small></section>
+
+<section><h2>The capital efficiency test</h2><p>Return on capital employed (ROCE) is margin multiplied by how many rupees of sales each rupee of capital produces. Choose a company.</p><div class="tabs" data-g="rc"></div>
+<div class="panel" aria-live="polite"><div class="big" id="eq"></div><div id="rb"></div><p id="rt"></p></div>
+<p class="warn"><b>Rented stores are counted.</b> Both figures include lease liabilities, so renting no longer makes Trent’s capital disappear. Excluding Trent’s ₹2,307 cr of investments would lift its ROCE to about 28%.</p>
+<small>Year-end equity + borrowings + lease liabilities. DMart: ₹25,520 + 965 + 1,302 = ₹27,787 cr, from its audited balance sheet [11]. Trent: ₹7,703 + 906 + 2,008 = ₹10,617 cr, from a broker’s restatement [4]. These are our figures and differ from company-reported ROCE (DMart 17.1% [3]).</small></section>
+
+<section><h2>The stockroom test</h2><p>Measured the same way, DMart’s cash is tied up for less time, even though it pays suppliers far sooner.</p><div class="tabs" data-g="wc"></div><div id="wb"></div><p id="wt"></p>
+<small>Year-end FY26 balances ÷ daily cost of goods, for both. DMart: stock ₹5,630 cr, payables ₹1,273 cr [11]. Trent: ₹2,269 cr and ₹1,220 cr [4]. Gap = stock days less payable days, before receivables. DMart’s own 33.2 days uses average stock [1].</small></section>
+
+<section><h2>Where the next growth comes from</h2><div class="two">
+<div class="panel"><h3 class="d">DMart: fuller stores, more of them</h3><p>Stores open two years or more grew 8.1% in FY26 and 9.5% in Q2 FY27. It aims for about 15% store growth a year. The strain: flat sales in older metro stores in Q1 FY27, and wage costs [1].</p></div>
+<div class="panel"><h3 class="t">Trent: mainly new doors</h3><p>Stores open over 18 months grew in low single digits in FY26, and mid single digits in Q2 FY27. It plans about 250 stores a year. The strain: new small-town stores take time to mature, and stock rose to ₹2,841 cr by September 2026 [2][4][12].</p></div></div>
+<small>The two like-for-like measures use different store-age rules, so compare direction, not level.</small></section>
+
+<section id="sim"><h2>The next five years: who builds the better retail business?</h2><p>Pick a scenario, then tune either company. These are our illustrations, not company forecasts.</p>
+<div class="tabs" data-g="sc"></div><div class="tabs" data-g="ed"></div>
+<div class="panel"><label>Annual sales growth: <b id="vg"></b><input type="range" id="g" min="0" max="35" step="0.5"></label>
+<label>Annual retail-area growth: <b id="va"></b><input type="range" id="a" min="0" max="35" step="0.5"></label>
+<label>EBIT margin, FY27 to FY31: <b id="vm"></b><input type="range" id="m" min="3" max="18" step="0.05"></label>
+<label>Capital that grows with space (our assumption): <b id="vs"></b><input type="range" id="s" min="20" max="90" step="5"></label>
+<button id="reset">Reset to base case</button></div>
+<div class="two" id="out" style="margin-top:20px" aria-live="polite"></div>
+<p class="warn" id="be"></p>
+<h3 style="margin-top:28px">Year by year</h3><div class="tabs" data-g="ct"></div><svg id="ch" viewBox="0 0 360 240" role="img" aria-label="Five-year path of the chosen measure"></svg>
+<details><summary>How the model works</summary><p>Revenue = FY26 revenue × (1 + sales growth) each year. Operating profit = revenue × EBIT margin. Capital employed starts at the FY26 balance-sheet figure. A space-linked share grows with retail area (default 70% for DMart, 50% for Trent) and the rest with sales. ROCE = EBIT ÷ year-end capital. Sales per sq ft = revenue ÷ area. Margins change in FY27 and stay flat. Tax, funding and new formats are excluded.</p>
+<p>Scenarios (sales growth, area growth, margin): DMart Bear 12/11/5.8, Base 17/15/6.45, Bull 20/17/7.1. Trent Bear 13/18/9.5, Base 20/22/11.8, Bull 26/25/13. Anchors: DMart aims for about 15% store growth [1]; Trent grew 21% in H1 FY27 and has guided to roughly 250 stores a year [2][4].</p></details></section>
+
+<section class="part" id="verdict"><h2>The verdict</h2></section>
+<section style="border:0"><p class="big">Trent earns the stronger return today, by less than the headline operating numbers suggest.</p>
+<p>With rented stores counted, Trent’s ROCE is 21.9% against DMart’s 15.5%.</p>
+<p><b>What drives it:</b> margin. Trent keeps 11.8 paise of operating profit per rupee against DMart’s 6.45, which outweighs DMart’s faster capital turnover and shorter stock cycle.</p>
+<p><b>What could change it:</b> on your current simulator settings, Trent needs an EBIT margin of about <b id="bv"></b> to match DMart in FY31. Watch like-for-like sales, stock build-up and rents at Trent; quick commerce, metro crowding and wages at DMart (Q2 FY27 EBITDA margin 7.3%, down from 7.6%) [1].</p>
+<p><b>The catch:</b> a better business is not automatically a better share. This test says nothing about price or valuation.</p></section>
+</main>
+<footer><section><h3>Sources</h3><small>Standalone figures; FY26 ended March 2026. Filings or company releases: 4a, 11. Still secondhand: 1, 2, 3, 4, 7, 8, 9, 12; check these before republishing.<br><span id="s1">[1]</span> <a href="https://www.capitalvia.com/explained/how-dmart-makes-money-explained/">CapitalVia, quoting DMart’s filings</a><br>
+<span id="s2">[2]</span> <a href="https://www.capitalvia.com/explained/how-trent-makes-money-zudio-westside-explained/">CapitalVia, quoting Trent’s filings</a><br>
+<span id="s3">[3]</span> <a href="https://stockanalysis.com/quote/nse/DMART/transcripts/717777-investor-update/">DMart investor update transcript (third-party copy)</a><br>
+<span id="s4">[4]</span> <a href="https://mailcontent.icicidirect.com/mailcontent/idirect_coupdate_trent_jun26.pdf">ICICI Direct review of Trent’s annual report</a><br>
+<span id="s4a">[4a]</span> <a href="https://docs.trent-tata.com/Press_Release_Q4_FY26.pdf">Trent results release, April 2026</a><br>
+<span id="s7">[7]</span> <a href="https://www.indiaconnected.co.uk/industries/retail-sector-india/">India Connected, citing BCG–RAI and KPMG</a><br>
+<span id="s8">[8]</span> <a href="https://ratnadeepretail.com/wp-content/uploads/2026/07/Industry-Report.pdf">Value retail industry report, June 2026</a><br>
+<span id="s9">[9]</span> <a href="https://www.freepressjournal.in/business/apparel-retail-growth-to-moderate-to-12-13-per-cent-in-fy27-as-consumers-diversify-spending-crisil-report">Crisil findings, Free Press Journal</a><br>
+<span id="s10">[10]</span> <a href="https://www.careratings.com/uploads/newsfiles/1768389306_Indian%20Apparel%20Retail%20Market%20to%20Touch%20Rs%2016%20Lakh%20Crore.pdf">CareEdge Ratings, January 2026</a><br>
+<span id="s11">[11]</span> <a href="https://financialfilings.com/filings/avenue-supermarts-limited/annual-report/2026/57342375/">DMart annual report, audited balance sheet (filing copy)</a><br>
+<span id="s12">[12]</span> <a href="https://www.multibagg.ai/market-pulse/articles/trent-first-half-cash-flow-announcement-cmvulyw2500292smtchxt2aln">Multibagg on Trent’s September 2026 balance sheet (consolidated)</a></small></section></footer>
+<script>
+const $=i=>document.getElementById(i),C={d:'var(--d)',t:'var(--t)'},N={d:'DMart',t:'Trent'};
+function tabs(g,labels,fn){const el=document.querySelector(`[data-g=${g}]`);labels.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i)};el.append(b)});el.firstChild.click()}
+const row=(k,v,max,txt)=>`<div class="row ${k}"><span>${N[k]||k}</span><div class="bar" style="width:${v/max*100}%"></div><b>${txt}</b></div>`;
+tabs('co',['DMart','Trent'],i=>{const [k,goods,op,dep,ebit]=i?['t',55.5,26,6.7,11.8]:['d',85.7,6.45,1.4,6.45];$('grid').style.setProperty('--c',C[k]);
+$('grid').innerHTML=Array.from({length:100},(_,n)=>`<i class="${n>=100-Math.round(ebit)?'p':n>=Math.round(goods)?'o':''}"></i>`).join('');
+$('split').innerHTML=`<div class="big ${k}">₹${ebit}</div>operating profit<p>Cost of goods: <b>₹${goods}</b> (pale)<br>Staff, rent and running costs: <b>₹${op}</b><br>Depreciation: <b>₹${dep}</b></p><div class="key"><span><i style="background:var(--line)"></i>Goods</span><span><i style="background:var(--gold)"></i>Costs and depreciation</span><span><i style="background:${C[k]}"></i>Operating profit</span></div><small>${i?'Ind AS basis, derived [2][4]. Much of Trent’s rent appears as depreciation.':'Ind AS basis, derived [1].'} Squares are rounded.</small>`});
+const M=[[14.3,44.5,'Gross margin shows pricing power. Own labels give Trent about three times DMart’s spread, and leave it carrying the unsold stock.'],[7.85,18.5,'EBITDA shows what survives running the stores. Lease accounting lifts Trent here because much of its rent is charged below this line. Before that, its figure is 13.6%.'],[6.45,11.8,'EBIT also charges for wear on stores and fit-outs. Trent still keeps nearly twice as much.']];
+tabs('mg',['Gross','EBITDA','EBIT'],i=>{$('mb').innerHTML=row('d',M[i][0],45,M[i][0]+'%')+row('t',M[i][1],45,M[i][1]+'%');$('mt').textContent=M[i][2]});
+const pair=(a,b,f)=>row('d',a,Math.max(a,b),f(a))+row('t',b,Math.max(a,b),f(b));
+const F=[433,566,777,1013,1263],D=[284,324,365,415,500];
+const S=[()=>['FY22','FY23','FY24','FY25','FY26'].map((y,i)=>`<b>${y}</b>`+row('d',D[i],1263,D[i])+row('t',F[i],1263,F[i])).join(''),()=>pair(20.6,17.7,v=>v+' mn sq ft'),()=>pair(35450,12630,v=>'₹'+v.toLocaleString('en-IN')),()=>pair(134,15.6,v=>'₹'+v+' cr')];
+const SN=[['Trent’s fashion network nearly tripled in four years; DMart’s grew about 1.8 times.','Trent is Westside plus Zudio [2][4]. DMart [1].'],['The two networks are closer in space than in sales.','March 2026, Westside plus Zudio [1][4].'],['Each DMart square foot sells about 2.8 times as much. Groceries move fast.','Derived: FY26 revenue ÷ average of opening and closing area (DMart 17.2 and 20.6, Trent 13.5 and 17.7 mn sq ft) [1][4]. Includes some online sales.'],['A DMart store is a destination; a Zudio is a small, quick-to-open box of about 10,000–12,000 sq ft.','Derived: FY26 revenue ÷ year-end Westside plus Zudio or DMart stores.']];
+tabs('st',['Store count','Retail space','Sales per sq ft','Sales per store'],i=>{$('sb').innerHTML=S[i]();$('sn').textContent=SN[i][0];$('ssn').textContent=SN[i][1]});
+const R={d:[6.45,2.41,15.5,'DMart turns each rupee of capital into ₹2.41 of sales, but its thin margin caps the return.'],t:[11.8,1.86,21.9,'Trent turns capital more slowly, at ₹1.86, but its wider margin more than makes up for it.']};
+tabs('rc',['DMart','Trent'],i=>{const k=i?'t':'d',[m,n,r,t]=R[k];$('eq').className='big '+k;$('eq').textContent=`${m}% × ${n} = ${r}%`;$('rb').innerHTML='<small>EBIT margin × sales per rupee of capital = ROCE</small>'+pair(15.5,21.9,v=>v+'%');$('rt').textContent=t});
+tabs('wc',['Inventory','Paid to suppliers after','Cash gap'],i=>{const v=[[35.8,75.7],[8.1,40.7],[27.7,35]][i];$('wb').innerHTML=row('d',v[0],76,v[0]+' days')+row('t',v[1],76,v[1]+' days');$('wt').textContent=['Trent holds stock more than twice as long. Fashion that does not sell is its own problem.','Trent gets about five times longer credit. DMart pays early by choice, to buy cheaper.','Supplier credit narrows the difference but does not close it.'][i]});
+const B={d:{rev:66968,area:20.6,ce:27787,m0:6.45,ok:[5.8,7.5]},t:{rev:19701,area:17.7,ce:10617,m0:11.8,ok:[9,13]}};
+const P=[{d:[12,11,5.8,70],t:[13,18,9.5,50]},{d:[17,15,6.45,70],t:[20,22,11.8,50]},{d:[20,17,7.1,70],t:[26,25,13,50]}];let cur,ed='d',met='roce';
+function run(k){const [g,a,m,sh]=cur[k],b=B[k],s=sh/100;return [0,1,2,3,4,5].map(y=>{const G=(1+g/100)**y,A=(1+a/100)**y,rev=b.rev*G,ebit=rev*(y?m:b.m0)/100;return{rev,ebit,roce:ebit/(b.ce*(s*A+(1-s)*G))*100,sq:G/A-1,area:b.area*A}})}
+const cr=v=>'₹'+Math.round(v).toLocaleString('en-IN')+' cr';
+function warns(k){const [g,a,m]=cur[k],q=((1+g/100)/(1+a/100)-1)*100,w=[];if(q>5)w.push(`Needs sales per sq ft to rise ${q.toFixed(1)}% every year.`);if(q<-4)w.push(`Sales per sq ft falls ${(-q).toFixed(1)}% every year.`);if(m<B[k].ok[0]||m>B[k].ok[1])w.push('Margin is outside the range we consider plausible.');return w.join(' ')}
+function draw(){['g','a','m','s'].forEach((id,i)=>{$(id).value=cur[ed][i];$('v'+id).textContent=cur[ed][i]+'% ('+N[ed]+')'});
+const r={d:run('d'),t:run('t')};$('out').innerHTML=['d','t'].map(k=>{const e=r[k][5],w=warns(k);return `<div class="panel"><h3 class="${k}">${N[k]}, FY31</h3><div class="big ${k}">${e.roce.toFixed(1)}%</div>ROCE<p>Revenue: <b>${cr(e.rev)}</b><br>Operating profit: <b>${cr(e.ebit)}</b><br>Retail area: <b>${e.area.toFixed(1)} mn sq ft</b></p>${w?`<small class="warn">${w}</small>`:''}</div>`}).join('');
+const need=(cur.t[2]*r.d[5].roce/r.t[5].roce).toFixed(1)+'%';$('bv').textContent=need;$('be').textContent=`Break-even: Trent matches DMart’s FY31 ROCE at an EBIT margin of about ${need}.`;
+const top=Math.max(...r.d.map(x=>x[met]),...r.t.map(x=>x[met]))*1.15,y=v=>200-v/top*180,f=v=>met=='roce'?v.toFixed(1)+'%':'₹'+(v/1000).toFixed(1)+'k cr';
+$('ch').innerHTML=['d','t'].map(k=>`<polyline fill="none" stroke="${C[k]}" stroke-width="4" points="${r[k].map((p,i)=>`${25+i*62},${y(p[met])}`).join(' ')}"/>`+[0,5].map(i=>`<text x="${i?355:5}" text-anchor="${i?'end':'start'}" y="${y(r[k][i][met])-9}" fill="${C[k]}" font-size="14">${N[k]} ${f(r[k][i][met])}</text>`).join('')).join('')+[0,1,2,3,4,5].map(i=>`<text x="${25+i*62}" y="230" text-anchor="middle" font-size="13" fill="var(--mute)">FY${26+i}</text>`).join('')}
+const unmark=()=>document.querySelectorAll('[data-g=sc] button').forEach(b=>b.setAttribute('aria-pressed',false));
+['g','a','m','s'].forEach((id,i)=>$(id).oninput=e=>{cur[ed][i]=+e.target.value;unmark();draw()});
+const load=i=>{cur=JSON.parse(JSON.stringify(P[i]));draw()};cur=JSON.parse(JSON.stringify(P[1]));
+cur=JSON.parse(JSON.stringify(P[1]));tabs('ct',['ROCE','Revenue','Operating profit'],i=>{met=['roce','rev','ebit'][i];draw()});
+tabs('ed',['Adjust DMart','Adjust Trent'],i=>{ed=i?'t':'d';draw()});tabs('sc',['Bear','Base','Bull'],load);
+$('reset').onclick=()=>document.querySelector('[data-g=sc]').children[1].click();
+$('reset').click();
+document.querySelectorAll('main small,main p').forEach(e=>{if(!e.id&&!e.querySelector('[id]'))e.innerHTML=e.innerHTML.replace(/\[(\d+)\]/g,'<a href="#s$1">[$1]</a>')});
+</script><a href="/#reports" style="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:#11251e;color:#fff;font:600 14px/1 system-ui,sans-serif;padding:13px 18px;border-radius:4px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)">← Aastha Gupta’s portfolio</a>
+</body></html>

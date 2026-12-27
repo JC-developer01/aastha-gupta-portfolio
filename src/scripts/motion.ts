@@ -1,0 +1,215 @@
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+const mm = gsap.matchMedia();
+const MOTION = '(prefers-reduced-motion: no-preference)';
+const calm = () => !matchMedia(MOTION).matches;
+const q = <T extends Element = HTMLElement>(s: string, from: ParentNode = document) => [...from.querySelectorAll<T>(s)];
+
+/* ---------- Report charts: bars race, figures count ---------- */
+type Measure = { label: string; a: number; b: number; at: string; bt: string };
+const countText = (v: number, final: string) => {
+  const decimals = final.match(/\.(\d+)/)?.[1].length ?? 0;
+  const n = v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  return (final.startsWith('₹') ? '₹' : '') + n + (final.endsWith('%') ? '%' : '');
+};
+q('[data-chart]').forEach((chart) => {
+  const data: Measure[] = JSON.parse(chart.dataset.chart!);
+  const tabs = q<HTMLButtonElement>('button', chart);
+  const fills = q('.fill', chart);
+  const values = q('.line b', chart);
+  const names = q('.line > span', chart).map((n) => n.textContent);
+  const say = chart.querySelector('[data-say]')!;
+
+  const show = (m: Measure) => {
+    const max = Math.max(m.a, m.b);
+    ([[m.a, m.at], [m.b, m.bt]] as const).forEach(([v, text], i) => {
+      gsap.killTweensOf(fills[i]);
+      if (calm()) {
+        fills[i].style.width = `${(v / max) * 100}%`;
+        values[i].textContent = text;
+        return;
+      }
+      gsap.fromTo(fills[i], { width: '0%' }, {
+        width: `${(v / max) * 100}%`,
+        duration: 1.1,
+        delay: i * 0.12,
+        ease: 'expo.out',
+        onUpdate() { values[i].textContent = countText(v * this.ratio, text); },
+        onComplete() { values[i].textContent = text; },
+      });
+    });
+  };
+  tabs.forEach((tab, i) =>
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      const m = data[i];
+      show(m);
+      say.textContent = `${m.label}: ${names[0]} ${m.at}, ${names[1]} ${m.bt}`;
+    }),
+  );
+  if (!calm()) {
+    const current = () => data[tabs.findIndex((t) => t.getAttribute('aria-pressed') === 'true')];
+    ScrollTrigger.create({ trigger: chart, start: 'top 80%', once: true, onEnter: () => show(current()) });
+  }
+});
+
+/* ---------- Journey: a coin rolls from Rand to Rupee ----------
+   Created before the triggers below it, because pinning changes their positions. */
+const route = document.querySelector<HTMLElement>('[data-route]')!;
+const rail = route.querySelector<HTMLElement>('[data-rail]')!;
+const coin = route.querySelector<HTMLElement>('[data-coin]')!;
+const face = coin.querySelector('span')!;
+const railFill = route.querySelector('[data-rail-fill]')!;
+const setFace = (progress: number) => { face.textContent = progress < 0.36 ? 'R' : '₹'; };
+// Whole turns only, so the coin always stops with its face upright.
+const spin = (distance: number, size: number) => Math.round(distance / (Math.PI * size)) * 360;
+
+/* The molten title and report cards sit above the pin, so they come first. */
+mm.add(MOTION, () => {
+  gsap.fromTo('[data-molten]', { '--fill': '-4%' }, {
+    '--fill': '106%', ease: 'none',
+    scrollTrigger: { trigger: '[data-molten]', start: 'top 85%', end: 'top 25%', scrub: 0.5 },
+  });
+  q('[data-issue]').forEach((card, i) =>
+    gsap.from(card, {
+      y: i ? 140 : 70, rotation: i ? 4 : -4, transformOrigin: i ? '0% 100%' : '100% 100%', ease: 'none',
+      scrollTrigger: { trigger: '.issues', start: 'top 95%', end: 'top 35%', scrub: 0.6 },
+    }),
+  );
+
+  // Hallmarks: each punch comes down hard and the text jolts.
+  q('[data-punch]').forEach((el, i) => {
+    const text = el.nextElementSibling;
+    gsap.timeline({ scrollTrigger: { trigger: el.parentElement, start: 'top 82%' }, delay: (i % 3) * 0.16 })
+      .from(el, { scale: 2.4, opacity: 0, rotation: i % 2 ? 24 : -24, duration: 0.38, ease: 'power4.in' })
+      .fromTo(el, { scale: 0.9 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1.2, 0.35)' })
+      .from(text, { x: 14, duration: 0.5, ease: 'elastic.out(1, 0.4)' }, '<');
+  });
+});
+
+mm.add(`${MOTION} and (min-width: 801px) and (min-height: 560px)`, () => {
+  route.classList.add('sideways');
+  const track = route.querySelector<HTMLElement>('[data-track]')!;
+  const travel = () => Math.max(0, track.scrollWidth - innerWidth);
+  const roll = () => rail.clientWidth - coin.offsetWidth;
+  gsap.timeline({
+    defaults: { ease: 'none', duration: 1 },
+    scrollTrigger: {
+      trigger: route.querySelector('[data-pin]'), start: 'top top', end: () => `+=${travel()}`,
+      pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: (self) => setFace(self.progress),
+    },
+  })
+    .to(track, { x: () => -travel() }, 0)
+    .fromTo(coin, { x: 0, rotation: 0 }, { x: roll, rotation: () => spin(roll(), coin.offsetWidth) }, 0)
+    .fromTo(railFill, { scaleX: 0 }, { scaleX: 1 }, 0);
+  return () => route.classList.remove('sideways');
+});
+
+mm.add(`${MOTION} and (max-width: 800px), ${MOTION} and (max-height: 559px)`, () => {
+  route.classList.add('downward');
+  const roll = () => rail.clientHeight - coin.offsetHeight;
+  gsap.timeline({
+    defaults: { ease: 'none', duration: 1 },
+    scrollTrigger: { trigger: rail, start: 'top 55%', end: 'bottom 55%', scrub: 0.4, invalidateOnRefresh: true, onUpdate: (self) => setFace(self.progress) },
+  })
+    .fromTo(coin, { y: 0, rotation: 0 }, { y: roll, rotation: () => spin(roll(), coin.offsetHeight) }, 0)
+    .fromTo(railFill, { scaleY: 0 }, { scaleY: 1 }, 0);
+  return () => route.classList.remove('downward');
+});
+
+mm.add(MOTION, () => {
+  /* ---------- Leadership ---------- */
+  q('[data-frame]').forEach((f) => {
+    gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 95%', end: 'top 35%', scrub: 0.5 }, defaults: { ease: 'none' } })
+      .fromTo(f, { clipPath: 'inset(14% 14% 14% 14%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, 0)
+      .from(f.querySelector('img'), { scale: 1.3 }, 0);
+  });
+  gsap.fromTo('[data-wide]', { clipPath: 'inset(0% 32% 0% 32%)' }, {
+    clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+    scrollTrigger: { trigger: '[data-wide]', start: 'top 90%', end: 'top 25%', scrub: 0.5 },
+  });
+  gsap.timeline({ scrollTrigger: { trigger: '[data-odds]', start: 'top 85%' } })
+    .from('.odds circle', { scale: 0, transformOrigin: '50% 50%', duration: 0.35, stagger: { amount: 0.9, grid: [10, 14], from: 'start' }, ease: 'back.out(2)' })
+    .from('.odds .on', { fill: '#c3d0c9', duration: 0.25, stagger: 0.08 })
+    .to('.odds .on', { scale: 1.45, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.08, ease: 'elastic.out(1, 0.4)' }, '<');
+
+  /* ---------- Research: strata slide into line while the title is read ---------- */
+  q('.strata i').forEach((band, i) =>
+    gsap.fromTo(band, { xPercent: i % 2 ? 60 : -60 }, {
+      xPercent: 0, ease: 'none',
+      scrollTrigger: { trigger: '[data-research]', start: 'top bottom', end: 'top 15%', scrub: 0.4 + i * 0.15 },
+    }),
+  );
+  gsap.from('[data-word]', {
+    opacity: 0.18, stagger: 0.1, ease: 'none',
+    scrollTrigger: { trigger: '[data-research] h2', start: 'top 80%', end: 'bottom 55%', scrub: 0.3 },
+  });
+
+  /* ---------- Competitions ---------- */
+  q('[data-bout] h3').forEach((h) =>
+    gsap.from(h, { x: -90, ease: 'none', scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 62%', scrub: 0.5 } }),
+  );
+
+  /* ---------- Sport: a short scene each, replayed on hover or tap ---------- */
+  const scenes: Record<string, (el: Element) => gsap.core.Timeline> = {
+    Basketball: (el) => {
+      const ball = el.querySelector('.ball');
+      return gsap.timeline()
+        .fromTo(ball, { x: -160 }, { x: 0, duration: 0.8, ease: 'none' }, 0)
+        .fromTo(ball, { y: -10 }, { y: -92, duration: 0.45, ease: 'power2.out' }, 0)
+        .to(ball, { y: -56, duration: 0.35, ease: 'power2.in' }, 0.45)
+        .to(ball, { y: 0, duration: 0.75, ease: 'bounce.out' }, 0.8);
+    },
+    Swimming: (el) => {
+      const [a, win, b] = el.querySelectorAll('.lane');
+      return gsap.timeline()
+        .fromTo(win, { x: -190 }, { x: 0, duration: 1.3, ease: 'power1.inOut' }, 0)
+        .fromTo(a, { x: -142 }, { x: 0, duration: 1.3, ease: 'power1.inOut' }, 0)
+        .fromTo(b, { x: -124 }, { x: 0, duration: 1.3, ease: 'power1.inOut' }, 0)
+        .fromTo(win, { scale: 1.5, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' }, 1.3);
+    },
+    Karate: (el) =>
+      gsap.timeline()
+        .fromTo(el.querySelector('.belt'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.6, ease: 'expo.out' })
+        .fromTo(el.querySelectorAll('.stripe'), { y: -90 }, { y: 0, duration: 0.3, stagger: 0.18, ease: 'power4.in' }),
+    Football: (el) =>
+      gsap.timeline()
+        .fromTo(el.querySelector('.kick'), { x: -180, y: 0 }, { x: 14, duration: 0.6, ease: 'power2.in' }, 0)
+        .fromTo(el.querySelector('.net'), { x: 0 }, { x: 9, duration: 0.1, yoyo: true, repeat: 1 }, 0.55)
+        .to(el.querySelector('.kick'), { x: 0, duration: 0.5, ease: 'power2.out' }, 0.62),
+  };
+  const off: (() => void)[] = [];
+  q('[data-game]').forEach((card, i) => {
+    const tl = scenes[card.dataset.game!]?.(card);
+    if (!tl) return;
+    tl.pause(0);
+    ScrollTrigger.create({ trigger: card, start: 'top 78%', once: true, onEnter: () => gsap.delayedCall((i % 4) * 0.2, () => tl.restart()) });
+    const replay = () => { if (!tl.isActive()) tl.restart(); };
+    card.addEventListener('pointerenter', replay);
+    off.push(() => card.removeEventListener('pointerenter', replay));
+  });
+
+  /* ---------- Ticker tape ---------- */
+  q('[data-tape]').forEach((row, i) =>
+    gsap.fromTo(row, { xPercent: i ? -33 : 0 }, {
+      xPercent: i ? 0 : -33, ease: 'none',
+      scrollTrigger: { trigger: '.tape', start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+    }),
+  );
+
+  /* ---------- Contact: letters land like weights ---------- */
+  gsap.from('[data-drop] i', {
+    y: () => -document.querySelector<HTMLElement>('.contact')!.offsetHeight, rotation: () => gsap.utils.random(-35, 35), duration: 1.1, ease: 'bounce.out', stagger: 0.035,
+    scrollTrigger: { trigger: '[data-drop]', start: 'top 75%' },
+  });
+
+  return () => off.forEach((f) => f());
+});
+
+/* Pinning adds height, so settle positions again once fonts are in and honour any #link. */
+document.fonts.ready.then(() => {
+  ScrollTrigger.refresh();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+});

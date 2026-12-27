@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Assay: India’s jewellery trade, weighed</title>
+<meta name="claude:search" content="A visual company analysis page. Part one maps India’s jewellery industry in 2026; part two compares Titan and Kalyan Jewellers with a tilting balance scale, charts and a what-if simulator.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,650&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#edf1ef;--card:#fff;--ink:#14282b;--mute:#566a6c;--line:#cbd6d3;--gold:#a87b12;--t:#0d6e78;--k:#b32d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1d20;--card:#172a2e;--ink:#e8f0ee;--mute:#9db3b3;--line:#2f464a;--gold:#e0b64c;--t:#4cc3cc;--k:#f27099}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1d20;--card:#172a2e;--ink:#e8f0ee;--mute:#9db3b3;--line:#2f464a;--gold:#e0b64c;--t:#4cc3cc;--k:#f27099}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Instrument Sans',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px 60px}
+h1,h2,h3,.n{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.15}
+h1{font-size:clamp(2.2rem,7vw,4rem);margin:28px 0 12px}h2{font-size:1.9rem;margin:64px 0 8px;border-top:3px double var(--gold);padding-top:20px}h3{font-size:1.2rem;margin:36px 0 10px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}nav b{margin-right:auto;font-family:Fraunces,serif}a{color:var(--t)}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.n{font-size:2rem;display:block}.m,small{color:var(--mute)}
+.t{color:var(--t)}.k{color:var(--k)}
+svg{width:100%;height:auto;display:block;fill:var(--ink);font:13px 'Instrument Sans',sans-serif}
+button{font:600 14px 'Instrument Sans',sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.btns{display:flex;flex-wrap:wrap;gap:8px}
+#beam,.pan{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}@media(prefers-reduced-motion:reduce){#beam,.pan{transition:none}}
+.track{height:10px;background:var(--line);border-radius:9px;position:relative;margin:26px 0 6px}.track i{position:absolute;top:-6px;width:4px;height:22px;background:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:8px}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0}.coins s{aspect-ratio:1;border-radius:50%;border:1px solid var(--line)}.coins .f{background:var(--gold);border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold)}label{display:block;margin-top:8px}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
+<body>
+<main>
+<nav><b>The Assay</b><a href="#one">The industry</a><a href="#two">The face-off</a></nav>
+<h1>India is buying less gold and paying more for it</h1>
+<p class="m">Issue 1, 23 December 2026. Company analysis, weighed and shown.</p>
+
+<h2 id="one">Part 1: The jewellery trade in 2026</h2>
+<p>This year split the industry in two: grams fell while rupees rose. A jeweller can report bigger sales even when customers carry home less metal, so always ask how much growth is price and how much is real demand.</p>
+<div class="g">
+<div class="c"><span class="n">−20%</span>Jewellery tonnage, Jul–Sep, year on year (99.9 t)</div>
+<div class="c"><span class="n">+16%</span>Jewellery value in the same quarter (₹1,48,700 crore)</div>
+<div class="c"><span class="n">6% → 15%</span>Gold import duty, raised on 13 May</div>
+<div class="c"><span class="n">625–675 t</span>World Gold Council forecast for India’s total 2026 gold demand</div>
+</div>
+<p>Price and duty are not the whole story of the 20% fall. Some festivals that lifted July–September 2025 came later in 2026, so the comparison looks weaker (<a href="https://www.iaanexpress.com/2026/11/02/india-gold-demand-q3-2026/">IAAN Express</a>). The World Gold Council points to an extra lunar month, Adhik Maas, which pushed some demand into October–December; the average domestic gold price was also about 45% higher than a year earlier (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/jewellery">World Gold Council</a>). We cannot say how much of the fall each cause explains.</p>
+<h3>Quarter by quarter: what Indians spent on gold jewellery</h3>
+<div class="c"><svg id="q" role="img" aria-label="Quarterly jewellery demand value"></svg><small>₹ thousand crore, calendar quarters. World Gold Council.</small></div>
+
+<h3>What moves this industry</h3>
+<div class="btns" id="fb"><button aria-pressed="true">Hits directly</button><button aria-pressed="false">Hits indirectly</button><button aria-pressed="false">Unknowns</button></div>
+<div class="g" id="f" style="margin-top:12px"></div>
+
+<h3>The year so far</h3>
+<div class="c">
+<p><b>January:</b> the global gold price peaks, then eases.</p>
+<p><b>May:</b> import duty jumps to 15%, pushing up local prices (<a href="https://www.gold.org/goldhub/gold-focus/2026/05/india-gold-market-update-import-tightening">World Gold Council</a>). The Prime Minister also appealed to people to curb gold buying (<a href="https://tmv.in/article/indias-gold-demand-falls-29-to-1625-tonnes-in-q3-wgc-projects-625-675-tonnes-for-2026-date=2026-11-04">report on WGC data</a>).</p>
+<p><b>July–September:</b> volumes stay weak against last year but recover from the previous quarter.</p>
+<p><b>Early December:</b> wedding-season demand lifts jewellery shares (<a href="https://www.kotakneo.com/news/stocks/kalyan-jewellers-share-price-climbs-towards-52-week-high-as-wedding-jewellery-demand-picks-up/">Kotak Neo</a>).</p>
+<p><b>11 December:</b> gold drops after US data and a Fed rate rise, and jewellery shares fall with it (<a href="https://www.angelone.in/news/stocks/kalyan-jeweller-shares-fall-6-percent-today-amid-decline-in-gold-prices">Angel One</a>).</p>
+</div>
+
+<h2 id="two">Part 2: Titan <span class="m">vs</span> Kalyan</h2>
+<p><b class="t">Titan</b> (Tanishq, Mia, CaratLane) against <b class="k">Kalyan Jewellers</b> (Kalyan, Candere). Pick a measure and watch the scale.</p>
+<div class="btns" id="mb"></div>
+<div class="c" style="margin-top:12px">
+<svg viewBox="0 0 700 290" role="img" aria-label="Balance scale comparing Titan and Kalyan; values are written below">
+<path d="M350 90 L325 280 H375 Z" fill="var(--gold)"/>
+<g id="beam" style="transform-origin:350px 90px"><rect x="140" y="86" width="420" height="8" rx="4" fill="var(--gold)"/></g>
+<g class="pan" id="pt"><path d="M140 90 L85 185 M140 90 L195 185" stroke="var(--line)" stroke-width="2"/><path d="M75 185 H205 Q190 215 140 215 T75 185" fill="var(--t)"/></g>
+<g class="pan" id="pk"><path d="M560 90 L505 185 M560 90 L615 185" stroke="var(--line)" stroke-width="2"/><path d="M495 185 H625 Q610 215 560 215 T495 185" fill="var(--k)"/></g>
+<circle cx="350" cy="90" r="12"/>
+</svg>
+<div style="display:grid;grid-template-columns:1fr 1fr;text-align:center" aria-live="polite"><div><b class="t">Titan</b><span class="n" id="vt"></span></div><div><b class="k">Kalyan</b><span class="n" id="vk"></span></div></div>
+<p id="why" style="text-align:center;margin:0"></p>
+</div>
+
+<h3>How much of that growth was price?</h3>
+<div class="c"><p style="margin-top:0"><b>We could not split the 34% and 43% into price and volume.</b> We found no full-year FY26 figure for grams sold from either company in the documents we checked. The clues are partial:</p>
+<p><b class="t">Titan:</b> buyer numbers were roughly flat for the first nine months of FY26 (<a href="https://www.titancompany.in/sites/default/files/2026-05/SEIntimationtranscriptq4.pdf">Titan Q4 call transcript</a>). In January–March they rose about 8%, while the average bill rose about 40% and sales to customers 54% (<a href="https://www.titancompany.in/sites/default/files/2026-05/Q4FY26%20Earnings%20Presentation%20-%20Uploaded.pdf">Titan Q4 FY26 presentation</a>). So growth came much more from bigger bills (price and product mix) than from more buyers.</p>
+<p style="margin-bottom:0"><b class="k">Kalyan:</b> India same-store sales grew 27% in October–December (<a href="https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Presentation%202026/q3.pdf">Kalyan Q3 FY26 presentation</a>) and 47% in January–March (<a href="https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Presentation%202026/Investor%20PresentationQ4_signed.pdf">Kalyan Q4 FY26 presentation</a>). That shows existing stores did a lot of the work, but same-store growth still includes price. Management says volumes fall when gold rises, because buyers keep to a rupee budget (<a href="https://alphastreet.com/india/kalyan-jewellers-india-limited-kalyankjil-q4-2026-earnings-call-transcript/">Kalyan Q4 call transcript</a>).</p></div>
+
+<h3>Out of every ₹100 sold, how much is operating profit?</h3>
+<div class="g">
+<div class="c"><b class="t">Titan jewellery: ₹10.7</b><div class="coins" data-v="11"></div></div>
+<div class="c"><b class="k">Kalyan: ₹5.8</b><div class="coins" data-v="6"></div></div>
+</div>
+<small>FY26 EBIT, after depreciation. This is close, but not fully like for like. Titan’s ₹7,209 crore is the jewellery segment result, before a ₹201 crore corporate segment loss and ₹101 crore of other unallocated cost (<a href="https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_156397_08052026194730_iXBRL_WEB.html">Titan’s consolidated FY26 filing</a>). Charging all of both to jewellery, a harsh assumption, would cut its margin to about 10.2%. Kalyan is the whole company: ₹2,491 crore EBITDA less ₹423 crore depreciation, leaving out other income (<a href="https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Presentation%202026/Investor%20PresentationQ4_signed.pdf">Kalyan Q4 FY26 presentation</a>). Coins are rounded.</small>
+
+<h3>Why Titan’s ROE is higher</h3><div class="c"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><tr><th>ROE = three parts</th><th>Titan</th><th>Kalyan</th><th>Share of the 12.8-point gap</th></tr><tr><td style="border-top:1px solid var(--line);padding:4px">Net margin</td><td style="border-top:1px solid var(--line);padding:4px">5.8%</td><td style="border-top:1px solid var(--line);padding:4px">3.8%</td><td style="border-top:1px solid var(--line);padding:4px">+12.9</td></tr><tr><td style="border-top:1px solid var(--line);padding:4px">Sales ÷ assets</td><td style="border-top:1px solid var(--line);padding:4px">1.73</td><td style="border-top:1px solid var(--line);padding:4px">1.99</td><td style="border-top:1px solid var(--line);padding:4px">−4.3</td></tr><tr><td style="border-top:1px solid var(--line);padding:4px">Assets ÷ equity</td><td style="border-top:1px solid var(--line);padding:4px">3.70</td><td style="border-top:1px solid var(--line);padding:4px">3.23</td><td style="border-top:1px solid var(--line);padding:4px">+4.2</td></tr><tr><td style="border-top:1px solid var(--line);padding:4px">ROE</td><td style="border-top:1px solid var(--line);padding:4px">37.1%</td><td style="border-top:1px solid var(--line);padding:4px">24.3%</td><td style="border-top:1px solid var(--line);padding:4px">12.8</td></tr></table></div><p>Leverage gives Titan about a third of its lead. With Kalyan’s assets-to-equity ratio, Titan’s ROE would be about 32%, not 37%. Borrowings were 1.9 times equity at Titan and 1.0 times at Kalyan in March 2026. “Assets ÷ equity” also includes other liabilities, not only loans.</p></div>
+<h3>How Kalyan matches Titan’s ROCE on a thinner margin</h3><div class="c"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><tr><th>ROCE = two parts</th><th>Titan</th><th>Kalyan</th></tr><tr><td style="border-top:1px solid var(--line);padding:4px">EBIT margin</td><td style="border-top:1px solid var(--line);padding:4px">9.1%</td><td style="border-top:1px solid var(--line);padding:4px">6.4%</td></tr><tr><td style="border-top:1px solid var(--line);padding:4px">Sales ÷ capital employed</td><td style="border-top:1px solid var(--line);padding:4px">2.23</td><td style="border-top:1px solid var(--line);padding:4px">3.22</td></tr><tr><td style="border-top:1px solid var(--line);padding:4px">ROCE</td><td style="border-top:1px solid var(--line);padding:4px">20.3%</td><td style="border-top:1px solid var(--line);padding:4px">20.7%</td></tr></table></div><p>Kalyan gets more sales from each rupee of capital. It holds stock for fewer days (167 against 222) and takes longer to pay suppliers (40 days against 15). Franchisees also fund stock and much of the store spending: franchised stores made about 59% of Kalyan’s India revenue last quarter (<a href="https://www.multibagg.ai/market-pulse/articles/kalyan-india-q2-profit-growth-ppt-cmway3loq005u2qo6bh0bfyw3">company presentation, as reported</a>). The trade-off is that franchisees take part of the margin. Tanishq uses franchisees too, and these figures cannot show how much of the gap each factor explains.</p></div>
+<small>ROE and ROCE everywhere on this page are whole-company FY26 figures on average balances.</small>
+<h3>Where the share prices stand</h3>
+<div class="g">
+<div class="c"><b class="t">Titan ₹4,800</b>, up 22% in a year<div class="track"><i style="left:72%"></i></div><div class="row m"><span>₹3,821</span><span>52-week range</span><span>₹5,187</span></div><p>P/E 59.9. Market value ₹4.26 lakh crore.</p></div>
+<div class="c"><b class="k">Kalyan ₹701</b>, up 44% in a year<div class="track"><i style="left:92%"></i></div><div class="row m"><span>₹327</span><span>52-week range</span><span>₹734</span></div><p>P/E 46.0. Market value ₹72,399 crore.</p></div>
+</div>
+<small>Close of 22 December 2026. P/E is the whole company, so Titan’s includes watches and eyewear.</small>
+
+<h3>Latest quarter, July to September</h3>
+<div class="g">
+<div class="c"><b class="t">Titan</b><span class="n">+24%</span>Jewellery sales growth. EBIT margin 13.1%, but <b>10.7%</b> once a customs duty gain is removed.</div>
+<div class="c"><b class="k">Kalyan</b><span class="n">+31%</span>Total sales growth. Net profit up about 64% to ₹427 crore, helped by much higher other income.</div>
+</div>
+
+<h3>Simulator: can Kalyan catch Titan’s jewellery profit?</h3>
+<div class="c">
+<label>Titan yearly sales growth: <b id="a"></b><input type="range" id="tg" min="0" max="40" value="18"></label>
+<label>Kalyan yearly sales growth: <b id="b"></b><input type="range" id="kg" min="0" max="50" value="30"></label>
+<label>Market growth, also where both companies’ growth ends up: <b id="c"></b><input type="range" id="mg" min="4" max="15" value="10"></label>
+<label>Kalyan EBIT margin: <b id="d"></b><input type="range" id="km" min="3" max="12" step=".1" value="5.8"></label>
+<p style="margin:14px 0 4px"><small>Jewellery EBIT, ₹ thousand crore. <b class="t">Titan</b> and <b class="k">Kalyan</b>.</small></p><svg id="s" role="img" aria-label="Projected jewellery EBIT, FY26 to FY36"></svg>
+<p id="out" style="margin:0" aria-live="polite"></p>
+<p><small><b>Why 18% and 30%?</b> 18% sits inside Titan’s 15–20% medium-term jewellery target (<a href="https://www.titancompany.in/sites/default/files/2026-05/SEIntimationtranscriptq4.pdf">Titan Q4 call transcript</a>). 30% is our assumption, set close to Kalyan’s 31% growth last quarter and below its 43% in FY26. It is not company guidance and is the more generous of the two: management plans about 150 new stores in FY27 but speaks of only about 10% same-store growth over the next three to five years (<a href="https://alphastreet.com/india/kalyan-jewellers-india-limited-kalyankjil-q4-2026-earnings-call-transcript/">Kalyan Q4 call transcript</a>). Try 20% for a more cautious case.</small></p>
+<small>Ten years from FY26. Company growth starts at your rate and slows evenly to the market rate. Titan margin held at 10.7%. Market share is rough: company sales (including studded and overseas) against ₹5.4 lakh crore of Indian gold jewellery demand over the last four quarters, so it overstates the true share. A what-if tool, not a forecast.</small>
+</div>
+
+<h3>The finding</h3>
+<div class="c" style="border:2px solid var(--gold)">
+<span class="n">Titan is the stronger earner. Kalyan is the faster mover.</span>
+<div class="g"><div><b class="t">For Titan</b><br>About 3.5 times Kalyan’s EBIT from jewellery on 1.9 times the sales. ROE 37.1% against 24.3%, helped partly by more leverage.</div><div><b class="k">For Kalyan</b><br>Faster growth, quicker capital turnover, and ROCE slightly ahead (20.7% against 20.3%).</div></div>
+<h3>Is a P/E of 60 against 46 justified?</h3>
+<p><b>Our view: only partly.</b> Titan has earned a premium with higher margins, higher ROE and greater scale. But its ROCE is no better than Kalyan’s and it grew more slowly in FY26, so a premium of about 30% asks a lot.</p>
+<p>A rough test: suppose you want 12% a year from the share price for five years, and the P/E ends at 35. Titan’s earnings must then grow about 25% a year, Kalyan’s about 18%. Titan’s medium-term target of 15–20% is for jewellery sales (<a href="https://www.titancompany.in/sites/default/files/2026-05/SEIntimationtranscriptq4.pdf">Titan Q4 call transcript</a>), so it would need margins or other businesses to do the rest. If the P/E ends at 45 instead, the hurdles fall to about 19% and 12%. The 12% and both end P/Es are our assumptions, and dividends are ignored. Neither share looks cheap.</p>
+<div class="g"><div><b class="t">Biggest risk to Titan: its valuation</b><br>At a P/E near 60, a slowdown could hurt the share price even while profits still rise.</div><div><b class="k">Biggest risk to Kalyan: growth slowing on a thin margin</b><br>Much recent growth came with high gold prices. If bills shrink and new stores underperform, a 5.8% jewellery margin leaves less cushion.</div></div>
+<h3>What falling gold does to their stock</h3>
+<p>Gold in India fell about 28% from 30 January to 25 November (<a href="https://upstox.com/news/market-news/stocks/gold-prices-fall-28-in-2026-but-titan-and-kalyan-jewellers-shares-rise-up-to-34-ytd-how-jewellers-beat-the-gold-crash/article-204000/">Upstox</a>). Both companies hedge. A gold metal loan is repaid in gold, so what is owed falls with the price, and forward sales lock in a price for gold already held (<a href="https://upstox.com/news/market-news/stocks/gold-prices-fall-28-in-2026-but-titan-and-kalyan-jewellers-shares-rise-up-to-34-ytd-how-jewellers-beat-the-gold-crash/article-204000/">Upstox</a>). Titan owed ₹12,278 crore of metal loans in September 2026 and also uses forwards. Kalyan’s metal loans of ₹3,588 crore were about a quarter of its ₹14,175 crore inventory in March (<a href="https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Presentation%202026/Investor%20PresentationQ4_signed.pdf">Kalyan Q4 FY26 presentation</a>). It says it has a hedging system, but we found no figure for how much is covered.</p>
+<p>To size it: losing 1% of inventory value, unhedged, would have cost about 5% of Titan’s FY26 EBIT (whole company) and 6% of Kalyan’s. This is a sensitivity, not an estimate of actual losses. Share prices can fall anyway: both did on 20 November when gold dropped (<a href="https://www.angelone.in/news/market-updates/kalyan-jewellers-titan-and-muthoot-finance-fall-up-over-5-amid-sharp-drop-in-gold-prices-on-november-20-2026">Angel One</a>). Cheaper gold may also bring buyers back.</p>
+<p><b>Watch next:</b> the October–December results. They cover the festive and wedding rush, and will show if growth survives lower gold prices.</p>
+</div>
+<p><small>Sources: <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-india-focus-q3-2026">World Gold Council</a>, <a href="https://www.screener.in/company/TITAN/consolidated/">Screener: Titan</a>, <a href="https://www.screener.in/company/KALYANKJIL/consolidated/">Screener: Kalyan</a>, <a href="https://www.titancompany.in/sites/default/files/2026-11/Q2FY27%20-%20Financial%20Results.pdf">Titan Q2 FY27 results</a>. Student analysis, not investment advice.</small></p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+function quarters(){const W=Math.max(280,$('q').clientWidth),c=W/7;let h='';[680.5,842,1278.6,1827.6,999.2,1132.1,1487].forEach((v,i)=>{const m=i*c+c/2,H=v/9,y=220-H;h+=`<rect x="${m-c*.36}" y="${y}" width="${c*.72}" height="${H}" fill="var(--gold)" opacity="${i>3?1:.45}"/><text x="${m}" y="${y-6}" text-anchor="middle">${Math.round(v/10)}</text><text x="${m}" y="238" text-anchor="middle">Q${i%4+1}</text><text x="${m}" y="254" text-anchor="middle">${i>3?2026:2025}</text>`});$('q').setAttribute('viewBox',`0 0 ${W} 260`);$('q').innerHTML=h}
+quarters();
+const F=[[['Gold price','Lifts bill value but squeezes grams bought.'],['Import duty','Raises the local price. A policy change can reprice stock overnight.'],['Weddings and festivals','The demand calendar. A shifted festival moves sales between quarters.'],['Gold lease and loan costs','Jewellers carry heavy stock, so financing cost eats margin.']],[['Rupee','A weaker rupee makes imported gold dearer.'],['US rates and inflation','Move the dollar and global gold.'],['Monsoon and rural income','Shape how much rural families can spend.'],['Product mix','Studded and lighter pieces change both margins and affordability.']],[['Next duty move','A cut would lower prices but hurt the value of stock already held.'],['Sudden gold swings','Can create one-off gains or losses that flatter or hide real performance.'],['Lab-grown diamonds','How far they pull buyers from natural stones is unsettled.'],['Official appeals and rules','This year the Prime Minister urged people to curb gold buying (source in the timeline).']]];
+const fb=[...$('fb').children],sf=n=>{fb.forEach((b,i)=>b.setAttribute('aria-pressed',i==n));$('f').innerHTML=F[n].map(x=>`<div class="c"><b>${x[0]}</b><br>${x[1]}</div>`).join('')};fb.forEach((b,i)=>b.onclick=()=>sf(i));sf(0);
+const M=[['Sales','₹67,602 cr','₹35,743 cr',-Math.log(67602/35743),'FY26 jewellery sales: Titan is about 1.9 times bigger.'],['Growth','34%','43%',Math.log(43/34),'FY26 sales growth: Kalyan is faster.'],['EBIT margin','10.7%','5.8%',-Math.log(10.7/5.8),'Titan keeps much more of each rupee.'],['ROCE','20.3%','20.7%',Math.log(20.7/20.3),'Return on capital is nearly level, with Kalyan just ahead.'],['Stock days','222','167',Math.log(222/167),'Inventory days, whole company. Here the lower pan is the better one: fewer days is better, and the smaller number sinks.'],['Price to earnings','59.9','46.0',0,'Level on purpose: a lower P/E means cheaper, not better. It can also reflect lower expectations or more risk.']];
+const mb=M.map((m,i)=>{const b=document.createElement('button');b.textContent=m[0];b.onclick=()=>sm(i);$('mb').append(b);return b});
+function sm(n){const m=M[n],a=m[3]*22,d=Math.sin(a*Math.PI/180)*210;mb.forEach((b,i)=>b.setAttribute('aria-pressed',i==n));$('beam').style.transform=`rotate(${a}deg)`;$('pt').style.transform=`translateY(${-d}px)`;$('pk').style.transform=`translateY(${d}px)`;$('vt').textContent=m[1];$('vk').textContent=m[2];$('why').textContent=m[4]+(n<5?' Tilt is proportional to the ratio between the two figures.':'')}sm(0);
+document.querySelectorAll('.coins').forEach(c=>{for(let i=0;i<100;i++)c.append(Object.assign(document.createElement('s'),{className:i<c.dataset.v?'f':''}))});
+function sim(){const tg=+$('tg').value,kg=+$('kg').value,km=+$('km').value;$('a').textContent=tg+'%';$('b').textContent=kg+'%';$('d').textContent=km+'%';
+const L=+$('mg').value;$('c').textContent=L+'%';
+const path=(v,g)=>{const a=[v];for(let y=1;y<=10;y++)a.push(a[y-1]*(1+(g+(L-g)*(y-1)/9)/100));return a};
+const ts=path(67602,tg),ks=path(35743,kg),T=ts.map(v=>v*.107),K=ks.map((v,y)=>y?v*km/100:2068);
+const W=Math.max(280,$('s').clientWidth),max=Math.max(...T,...K)/1000;
+const raw=max/4,mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].find(m=>m*mag>=raw)*mag,top=Math.ceil(max/step)*step;
+const X=i=>44+i*(W-64)/10,Y=v=>205-v/top*190;
+let g='';for(let t=0;t<=top+1e-9;t+=step)g+=`<line x1="44" x2="${W-20}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="38" y="${Y(t)+4}" text-anchor="end">${+t.toFixed(1)}</text>`;
+const line=(a,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${a.map((v,i)=>`${X(i)},${Y(v/1000)}`)}"/>`;
+g+=line(T,'var(--t)')+line(K,'var(--k)');for(let i=0;i<=10;i+=(W<420?5:2))g+=`<text x="${X(i)}" y="230" text-anchor="middle">FY${26+i}</text>`;$('s').setAttribute('viewBox',`0 0 ${W} 240`);$('s').innerHTML=g;
+const n=K.findIndex((v,i)=>v>=T[i]);$('out').innerHTML=n<0?`Kalyan does <b>not</b> catch up by FY36. It reaches ${Math.round(K[10]/T[10]*100)}% of Titan’s jewellery EBIT.`:`Kalyan catches up in <b>FY${26+n}</b> under these assumptions.`;$('out').innerHTML+=` Combined sales against the market: about ${Math.round((ts[0]+ks[0])/5446)}% now, <b>${Math.round((ts[10]+ks[10])/(544600*(1+L/100)**10)*100)}%</b> in FY36.`}
+['tg','kg','km','mg'].forEach(i=>$(i).oninput=sim);sim();addEventListener('resize',()=>{quarters();sim()});
+</script>
+<a href="/#reports" style="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:#11251e;color:#fff;font:600 14px/1 system-ui,sans-serif;padding:13px 18px;border-radius:4px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)">← Aastha Gupta’s portfolio</a>
+</body>
+</html>

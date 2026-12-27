@@ -1,0 +1,1 @@
+{"name":"aastha-gupta-portfolio","type":"module","version":"1.0.0","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"@fontsource-variable/bricolage-grotesque":"^6.0.1","@fontsource-variable/instrument-sans":"^6.0.0","astro":"^7.3.8","gsap":"^3.15.1","sharp":"^0.35.6"}}
