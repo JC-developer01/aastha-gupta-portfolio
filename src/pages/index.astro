@@ -207,8 +207,12 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
       <section class="wrap block arena">
         <h2>Under pressure</h2>
         <ul class="bouts">
-          {competitions.map((c) => (
-            <li data-bout><h3>{c.name}</h3><p class="where-at">{c.where}</p><p>{c.text}</p></li>
+          {competitions.map((c, i) => (
+            <li data-bout class={i === 0 ? 'open' : ''}>
+              <h3>{c.name}</h3>
+              <div class="more" id={`bout-${i}`}><div class="more-in"><p class="where-at">{c.where}</p><p>{c.text}</p></div></div>
+              <button class="squeeze" data-squeeze aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`bout-${i}`} aria-label={c.name}></button>
+            </li>
           ))}
         </ul>
         <h2>Off the books</h2>

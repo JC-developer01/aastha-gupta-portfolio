@@ -192,11 +192,6 @@ mm.add(MOTION, () => {
     scrollTrigger: { trigger: '[data-research] h2', start: 'top 80%', end: 'bottom 55%', scrub: 0.3 },
   });
 
-  /* ---------- Competitions ---------- */
-  q('[data-bout] h3').forEach((h) =>
-    gsap.from(h, { x: -90, ease: 'none', scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 62%', scrub: 0.5 } }),
-  );
-
   /* ---------- Sport: a short scene each, replayed on hover or tap ---------- */
   const scenes: Record<string, (el: Element) => gsap.core.Timeline> = {
     Basketball: (el) => {
@@ -252,6 +247,34 @@ mm.add(MOTION, () => {
 
   return () => off.forEach((f) => f());
 });
+
+/* ---------- Competitions ---------- */
+mm.add(`${MOTION} and (min-width: 801px)`, () => {
+  q('[data-bout] h3').forEach((h) =>
+    gsap.from(h, {
+      // Never start further left than the page margin, or the name is cut off.
+      x: () => -Math.min(90, document.querySelector<HTMLElement>('.bouts')!.offsetLeft),
+      ease: 'none',
+      scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 62%', scrub: 0.5, invalidateOnRefresh: true },
+    }),
+  );
+});
+mm.add(`${MOTION} and (max-width: 800px)`, () => {
+  // The plates arrive apart and are pressed together.
+  gsap.from('[data-bout]', {
+    y: (i) => 50 + i * 60, duration: 0.8, ease: 'back.out(1.6)',
+    scrollTrigger: { trigger: '.bouts', start: 'top 82%' },
+  });
+});
+const squeezes = q<HTMLButtonElement>('[data-squeeze]');
+squeezes.forEach((btn) =>
+  btn.addEventListener('click', () =>
+    squeezes.forEach((b) => {
+      b.setAttribute('aria-expanded', String(b === btn));
+      b.parentElement!.classList.toggle('open', b === btn);
+    }),
+  ),
+);
 
 /* Pinning adds height, so settle positions again once fonts are in and honour any #link. */
 document.fonts.ready.then(() => {

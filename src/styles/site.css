@@ -182,7 +182,9 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
 .bouts { margin: 40px 0 clamp(72px, 9vw, 120px); border-top: 2px solid var(--ink); }
 .bouts li { position: relative; display: grid; grid-template-columns: 1.3fr 0.7fr 1.2fr; gap: 28px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--rule); transition: padding 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s; }
 .bouts li::before { content: ''; position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.bouts li > * { position: relative; }
+.bouts h3, .bouts p { position: relative; }
+.more, .more-in { display: contents; }
+.squeeze { display: none; }
 .bouts h3 { font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; }
 @media (hover: hover) {
   .bouts li:hover { padding-inline: 28px; color: #fff; }
@@ -240,11 +242,10 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
   .stack .weight span { font-size: 0.75rem; display: block; }
   .bench { margin-top: 28px; grid-template-columns: 1fr; gap: 14px; }
   .tray { justify-content: flex-start; }
-  .reports-head, .feature, .flip, .certs, .bouts li { grid-template-columns: 1fr; }
+  .reports-head, .feature, .flip, .certs { grid-template-columns: 1fr; }
   .flip .frame { order: 0; }
   .q { min-height: 0; }
   .ledger > li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .bouts li { gap: 8px; }
   .years { padding: 0; }
 }
 /* The Assay on phones: a swipeable deck of head-to-head scorecards */
@@ -291,6 +292,32 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
   .games { gap: 16px; }
   .skills div { grid-template-columns: 1fr; gap: 4px; }
   .foot span { margin-left: 0; }
+}
+/* Under pressure on phones: one plate opens and the others are squeezed */
+@media (max-width: 800px) {
+  .bouts { margin: 26px 0 72px; border: 0; display: grid; gap: 5px; }
+  .bouts li, .bouts li:hover { display: block; padding: 0 20px; border: 0; border-radius: 6px; background: #d5dfd9; overflow: hidden; }
+  .bouts li:first-child { border-radius: 14px 14px 6px 6px; }
+  .bouts li:last-child { border-radius: 6px 6px 14px 14px; }
+  .bouts li:hover:not(.open) { color: inherit; }
+  .bouts li:hover:not(.open)::before { transform: scaleX(0); }
+  .bouts li:hover:not(.open) h3 { color: inherit; }
+  .bouts li.open { color: #fff; }
+  .bouts li.open::before { transform: scaleX(1); }
+  .bouts h3 {
+    padding: 17px 30px 17px 0; font-size: 1.375rem; font-stretch: 75%;
+    transition: font-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), font-stretch 0.45s, padding 0.45s, color 0.3s;
+  }
+  .bouts .open h3 { padding: 24px 30px 12px 0; font-size: clamp(1.7rem, 8vw, 2.4rem); font-stretch: 90%; color: var(--brass-hi); }
+  .more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.45s; }
+  .open .more { grid-template-rows: 1fr; visibility: visible; }
+  .more-in { display: block; overflow: hidden; }
+  .more-in .where-at { color: #a9bdb3; }
+  .more-in p:last-child { padding: 8px 0 26px; }
+  .bouts li::after { content: ''; position: absolute; right: 20px; top: 22px; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) 50% / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2.5px 100% no-repeat; transition: transform 0.45s; }
+  .bouts li.open::after { transform: rotate(90deg) scale(0); }
+  .squeeze { display: block; position: absolute; inset: 0; width: 100%; background: none; border: 0; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+  .squeeze:focus-visible { outline-offset: -4px; }
 }
 /* Hallmarks on phones: six stamps punched into one gold bar */
 @media (max-width: 600px) {
