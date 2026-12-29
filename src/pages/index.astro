@@ -121,17 +121,21 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
         </div>
       </section>
 
-      <section class="wrap block">
+      <section class="wrap block hallmarks" id="hallmarks">
         <h2>Hallmarks</h2>
-        <p class="lede">Gold gets stamped once it passes the test. These are mine so far.</p>
+        <p class="lede">Gold gets stamped once it passes the test. These are mine so far. <span class="tap-hint">Tap one to see where it was earned.</span></p>
+        <div class="ingot" data-ingot>
         <ul class="marks">
-          {hallmarks.map((h) => (
+          {hallmarks.map((h, i) => (
             <li>
               <div class={`punch ${h.shape}`} data-punch><span>{h.mark}</span></div>
               <div><h3>{h.title}</h3><p>{h.text}</p></div>
+              <button class="strike" data-strike aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${h.title}, ${h.mark}`}></button>
             </li>
           ))}
         </ul>
+        <p class="plate" data-plate aria-live="polite">{hallmarks[0].text}</p>
+        </div>
       </section>
 
       <section class="route" id="journey" data-route>

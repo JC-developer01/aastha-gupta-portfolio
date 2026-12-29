@@ -61,6 +61,26 @@ q('[data-chart]').forEach((chart) => {
   }
 });
 
+/* ---------- Phones: tap a hallmark to strike it again ---------- */
+const plate = document.querySelector<HTMLElement>('[data-plate]')!;
+const strikes = q<HTMLButtonElement>('[data-strike]');
+strikes.forEach((btn) =>
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement!;
+    const punch = item.querySelector('[data-punch]');
+    strikes.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    plate.textContent = item.querySelector('p')!.textContent;
+    if (calm()) return;
+    gsap.killTweensOf(punch);
+    gsap.set(punch, { opacity: 1 });
+    gsap.timeline()
+      .fromTo(punch, { scale: 1.7, rotation: -10 }, { scale: 0.88, rotation: 0, duration: 0.18, ease: 'power3.in' })
+      .to(punch, { scale: 1, duration: 0.5, ease: 'elastic.out(1.2, 0.35)' })
+      .fromTo('[data-ingot]', { y: 5 }, { y: 0, duration: 0.45, ease: 'elastic.out(1.4, 0.3)' }, 0.18)
+      .fromTo(plate, { opacity: 0.2 }, { opacity: 1, duration: 0.3 }, 0.18);
+  }),
+);
+
 /* ---------- Phones: the reports are a deck you swipe ---------- */
 const deck = document.querySelector<HTMLElement>('[data-deck]')!;
 const cards = q('[data-issue]', deck);

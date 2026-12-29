@@ -106,6 +106,8 @@ h1 { display: flex; justify-content: space-between; font-size: clamp(3rem, 14vw,
 .shield span { top: -9px; }
 .lozenge { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-size: 1.3rem; }
 
+.strike, .plate, .tap-hint { display: none; }
+
 /* ---------- Ledger ---------- */
 .ledger { margin-top: 48px; border-top: 2px solid var(--ink); }
 .ledger > li { display: grid; grid-template-columns: 150px 1.4fr 1fr; gap: 32px; padding-block: 34px; border-bottom: 1px solid var(--rule); }
@@ -285,12 +287,36 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
   .note { margin-top: 10px; font-size: 0.8125rem; line-height: 1.45; }
 }
 @media (max-width: 600px) {
-  .marks, .roles, .games { grid-template-columns: 1fr; gap: 28px; }
+  .roles, .games { grid-template-columns: 1fr; gap: 28px; }
   .games { gap: 16px; }
-  .punch { width: 96px; height: 96px; font-size: 1.35rem; }
-  .lozenge { font-size: 1.1rem; }
   .skills div { grid-template-columns: 1fr; gap: 4px; }
   .foot span { margin-left: 0; }
+}
+/* Hallmarks on phones: six stamps punched into one gold bar */
+@media (max-width: 600px) {
+  .hallmarks { padding-block: 60px; }
+  .hallmarks .lede { font-size: 1.0625rem; line-height: 1.45; }
+  .tap-hint { display: inline; }
+  .ingot {
+    margin-top: 26px; padding: 22px 12px 20px; border-radius: 14px; color: var(--brass-ink);
+    background: linear-gradient(160deg, #f3dc97, var(--brass-hi) 35%, #d3a63a 78%, #e3bd5a);
+    box-shadow: inset 0 2px 0 #fff0bd, inset 0 -5px 0 var(--brass);
+  }
+  .marks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 6px; margin: 0; }
+  .marks li { position: relative; flex-direction: column; justify-content: flex-start; gap: 9px; text-align: center; }
+  .marks h3 { font-size: 0.875rem; line-height: 1.2; }
+  .marks li p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .punch { width: 80px; height: 80px; font-size: 1.25rem; background: var(--brass-ink); color: #f6dd92; }
+  .punch::before { background: var(--brass-ink); transition: background 0.25s; }
+  .lozenge { font-size: 0.95rem; }
+  .shield span { top: -6px; }
+  .strike { display: block; position: absolute; inset: -6px 0; background: none; border: 0; border-radius: 8px; -webkit-tap-highlight-color: transparent; }
+  .marks li:has(.strike[aria-pressed='true']) .punch { background: var(--red); color: #fff; }
+  .marks li:has(.strike[aria-pressed='true']) .punch::before { background: var(--red); }
+  .plate {
+    display: grid; place-items: center; min-height: 4.4em; margin: 20px 6px 0; padding-top: 16px;
+    border-top: 1px solid #a67c1e; text-align: center; text-wrap: balance; font: 600 1.0625rem/1.35 var(--display);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
