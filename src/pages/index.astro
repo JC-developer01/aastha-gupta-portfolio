@@ -148,7 +148,8 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
       <section class="route" id="journey" data-route>
         <div class="route-pin" data-pin>
           <h2 class="wrap">Three cities, one ledger</h2>
-          <div class="route-view">
+          <p class="coin-hint wrap">Roll the coin or swipe to travel.</p>
+          <div class="route-view" data-view>
             <ol class="ledger wrap" data-track>
               {journey.map((j) => (
                 <li>
@@ -160,6 +161,9 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
             </ol>
           </div>
           <div class="rail" data-rail aria-hidden="true"><div class="rail-fill" data-rail-fill></div><div class="coin" data-coin><span>R</span></div></div>
+          <div class="stops" role="group" aria-label="Choose a city">
+            {journey.map((j, i) => <button data-stop aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${j.place}, ${j.years}`}>{j.years.slice(0, 4)}</button>)}
+          </div>
         </div>
       </section>
 

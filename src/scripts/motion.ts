@@ -152,16 +152,71 @@ mm.add(`${MOTION} and (min-width: 801px) and (min-height: 560px)`, () => {
   return () => route.classList.remove('sideways');
 });
 
-mm.add(`${MOTION} and (max-width: 800px), ${MOTION} and (max-height: 559px)`, () => {
-  route.classList.add('downward');
-  const roll = () => rail.clientHeight - coin.offsetHeight;
-  gsap.timeline({
-    defaults: { ease: 'none', duration: 1 },
-    scrollTrigger: { trigger: rail, start: 'top 55%', end: 'bottom 55%', scrub: 0.4, invalidateOnRefresh: true, onUpdate: (self) => setFace(self.progress) },
-  })
-    .fromTo(coin, { y: 0, rotation: 0 }, { y: roll, rotation: () => spin(roll(), coin.offsetHeight) }, 0)
-    .fromTo(railFill, { scaleY: 0 }, { scaleY: 1 }, 0);
-  return () => route.classList.remove('downward');
+/* On phones the cities are swiped, and the coin follows. It can also be dragged. */
+const PHONE = '(max-width: 800px)';
+const view = route.querySelector<HTMLElement>('[data-view]')!;
+const stops = q<HTMLButtonElement>('[data-stop]', route);
+const names = q('.ledger h3', route);
+const viewRoom = () => view.scrollWidth - view.clientWidth;
+// An even number of turns, so the face is upright at the middle city as well as the last.
+const turns = (distance: number) => Math.max(1, Math.round(distance / (Math.PI * coin.offsetWidth) / 2)) * 720;
+mm.add(PHONE, () => {
+  const sync = () => {
+    const p = viewRoom() > 0 ? gsap.utils.clamp(0, 1, view.scrollLeft / viewRoom()) : 0;
+    const roll = rail.clientWidth - coin.offsetWidth;
+    gsap.set(coin, { x: p * roll, rotation: calm() ? 0 : p * turns(roll) });
+    gsap.set(railFill, { scaleX: p });
+    setFace(p);
+    stops.forEach((s, i) => s.setAttribute('aria-pressed', String(i === Math.round(p * (stops.length - 1)))));
+    // Names lag behind the swipe, so they feel heavier than the text under them.
+    if (!calm()) names.forEach((n, i) => gsap.set(n, { x: (i - p * (names.length - 1)) * 90 }));
+  };
+  const goTo = (i: number) => view.scrollTo({ left: (viewRoom() * i) / (stops.length - 1), behavior: calm() ? 'auto' : 'smooth' });
+  const taps = stops.map((s, i) => { const f = () => goTo(i); s.addEventListener('click', f); return () => s.removeEventListener('click', f); });
+
+  let dragging = false;
+  const drag = (e: PointerEvent) => {
+    if (!dragging) return;
+    const box = rail.getBoundingClientRect();
+    const half = coin.offsetWidth / 2;
+    view.scrollLeft = gsap.utils.clamp(0, 1, (e.clientX - box.left - half) / (box.width - half * 2)) * viewRoom();
+  };
+  const grab = (e: PointerEvent) => {
+    dragging = true;
+    coin.setPointerCapture(e.pointerId);
+    view.style.scrollSnapType = 'none';
+  };
+  const release = () => {
+    if (!dragging) return;
+    dragging = false;
+    goTo(Math.round((view.scrollLeft / viewRoom()) * (stops.length - 1)));
+    // Snapping comes back once the coin has settled on a city.
+    gsap.delayedCall(0.6, () => { if (!dragging) view.style.scrollSnapType = ''; });
+  };
+  coin.addEventListener('pointerdown', grab);
+  coin.addEventListener('pointermove', drag);
+  coin.addEventListener('pointerup', release);
+  coin.addEventListener('pointercancel', release);
+  view.addEventListener('scroll', sync, { passive: true });
+  const watch = new ResizeObserver(sync);
+  watch.observe(view);
+  if (!calm()) {
+    gsap.from(route.querySelectorAll('.ledger > li:first-child li'), {
+      x: 120, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: view, start: 'top 75%' },
+    });
+    gsap.from(rail, { x: -innerWidth, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: rail, start: 'top 95%' } });
+  }
+  return () => {
+    taps.forEach((off) => off());
+    coin.removeEventListener('pointerdown', grab);
+    coin.removeEventListener('pointermove', drag);
+    coin.removeEventListener('pointerup', release);
+    coin.removeEventListener('pointercancel', release);
+    view.removeEventListener('scroll', sync);
+    watch.disconnect();
+    view.style.scrollSnapType = '';
+    gsap.set([coin, railFill, ...names], { clearProps: 'transform' });
+  };
 });
 
 mm.add(MOTION, () => {
