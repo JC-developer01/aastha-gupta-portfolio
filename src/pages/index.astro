@@ -278,11 +278,30 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
       <section class="wrap block kit">
         <h2>Tools of the trade</h2>
         <div class="certs">
-          {certifications.map((c) => <div><h3>{c.name}</h3><p class="sub">{c.by}</p><p>{c.text}</p></div>)}
+          {certifications.map((c) => (
+            <div data-cert>
+              <div class="leaf">
+                <div class="front"><h3>{c.name}</h3><p class="sub">{c.by}</p></div>
+                <div class="back"><p>{c.text}</p></div>
+              </div>
+              <button class="flipper" data-flip aria-pressed="false" aria-label={`${c.name}: show what it covered`}></button>
+            </div>
+          ))}
         </div>
         <dl class="skills">
           {skills.map((s) => <div><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
         </dl>
+        {/* Phones only: the same skills as a tool tray */}
+        <div class="chest">
+          <div class="chest-tabs" role="group" aria-label="Choose a set of skills">
+            {skills.map((s, i) => <button data-drawer aria-pressed={i === 0 ? 'true' : 'false'}>{s.group}</button>)}
+          </div>
+          <div class="chest-tray">
+            {skills.map((s, i) => (
+              <ul class={i === 0 ? 'on' : ''} data-tools aria-label={s.group}>{s.items.split(', ').map((t) => <li>{t}</li>)}</ul>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
 

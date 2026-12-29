@@ -292,6 +292,33 @@ mm.add(`${MOTION} and (max-width: 600px)`, () => {
   );
 });
 
+/* ---------- Phones: certificates flip, skills drop into the tray ---------- */
+q<HTMLButtonElement>('[data-flip]').forEach((btn) =>
+  btn.addEventListener('click', () => btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'))),
+);
+const drawers = q<HTMLButtonElement>('[data-drawer]');
+const toolSets = q('[data-tools]');
+const dropTools = (set: Element) => {
+  if (calm()) return;
+  gsap.fromTo(set.children, { y: -260, rotation: () => gsap.utils.random(-30, 30) }, {
+    y: 0, rotation: 0, duration: 0.85, stagger: { each: 0.06, from: 'end' }, ease: 'bounce.out', overwrite: true,
+  });
+};
+drawers.forEach((btn, i) =>
+  btn.addEventListener('click', () => {
+    drawers.forEach((d) => d.setAttribute('aria-pressed', String(d === btn)));
+    toolSets.forEach((set, n) => set.classList.toggle('on', n === i));
+    dropTools(toolSets[i]);
+  }),
+);
+mm.add(`${MOTION} and (max-width: 800px)`, () => {
+  gsap.from('[data-cert]', {
+    rotationY: (i) => (i ? 80 : -80), transformPerspective: 900, duration: 0.9, stagger: 0.12, ease: 'back.out(1.4)',
+    scrollTrigger: { trigger: '.certs', start: 'top 85%' },
+  });
+  ScrollTrigger.create({ trigger: '.chest-tray', start: 'top 85%', once: true, onEnter: () => dropTools(document.querySelector('[data-tools].on')!) });
+});
+
 /* ---------- Competitions ---------- */
 mm.add(`${MOTION} and (min-width: 801px)`, () => {
   q('[data-bout] h3').forEach((h) =>

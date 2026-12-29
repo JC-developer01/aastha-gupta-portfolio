@@ -214,7 +214,9 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
 .kit { padding-top: 0; }
 .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-block: 40px 48px; }
 .certs > div { background: var(--sheet); padding: 28px; border-left: 6px solid var(--brass); }
-.certs p:last-child { margin-top: 10px; }
+.leaf, .front, .back { display: contents; }
+.back p { margin-top: 10px; }
+.flipper, .chest { display: none; }
 .skills div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding-block: 16px; border-top: 1px solid var(--rule); }
 
 .contact { overflow: hidden; background: var(--red); color: #fff; padding-block: clamp(72px, 10vw, 136px) 40px; }
@@ -338,6 +340,36 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
   .games .lane:not(.win) { fill: #6f8a93; }
   .games h3 { font-size: 1.1875rem; }
   .games p { font-size: 0.875rem; line-height: 1.42; }
+}
+
+/* Tools of the trade on phones: certificates that flip, and a tool tray */
+@media (max-width: 800px) {
+  .tape { margin-bottom: 56px; }
+  .kit { padding-bottom: 64px; }
+  .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 24px 12px; }
+  .certs > div { position: relative; height: 196px; padding: 0; border: 0; background: none; perspective: 900px; }
+  .leaf { display: block; position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.3, 1.4, 0.5, 1); }
+  .certs > div:has([aria-pressed='true']) .leaf { transform: rotateY(180deg); }
+  .front, .back { display: flex; flex-direction: column; position: absolute; inset: 0; padding: 18px 16px; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .front { justify-content: flex-end; background: var(--ink); color: #fff; }
+  .front h3 { font-size: 1.375rem; font-stretch: 85%; color: var(--brass-hi); }
+  .front .sub { margin-top: 6px; font-size: 0.875rem; line-height: 1.35; color: #c3d3cb; }
+  /* A seal with a turned corner, the cue that the card flips */
+  .front::before { content: ''; position: absolute; left: 16px; top: 18px; width: 34px; height: 34px; background: var(--brass); clip-path: polygon(50% 0, 62% 15%, 80% 10%, 84% 28%, 100% 38%, 90% 54%, 97% 72%, 79% 77%, 71% 95%, 54% 87%, 37% 97%, 28% 80%, 9% 78%, 11% 59%, 0 45%, 14% 33%, 14% 14%, 33% 16%); }
+  .front::after { content: ''; position: absolute; right: 0; top: 0; border: 17px solid; border-color: var(--paper) var(--paper) var(--brass-hi) var(--brass-hi); border-bottom-left-radius: 8px; border-top-right-radius: 0; }
+  .back { justify-content: center; transform: rotateY(180deg); background: var(--brass-hi); color: var(--brass-ink); }
+  .back p { margin: 0; font-weight: 500; font-size: 0.9375rem; line-height: 1.4; }
+  .flipper { display: block; position: absolute; inset: 0; width: 100%; background: none; border: 0; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
+  .skills { display: none; }
+  .chest { display: block; border-radius: 14px; background: var(--sheet); overflow: hidden; }
+  .chest-tabs { display: grid; grid-template-columns: repeat(4, auto); background: #d5dfd9; padding: 4px; }
+  .chest-tabs button { border: 0; background: none; border-radius: 10px; min-height: 44px; padding: 0 4px; font-size: 0.875rem; font-weight: 600; -webkit-tap-highlight-color: transparent; }
+  .chest-tabs button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .chest-tray { display: grid; overflow: hidden; padding: 18px 14px; border-bottom: 8px solid var(--brass); }
+  .chest-tray ul { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; align-content: flex-end; visibility: hidden; }
+  .chest-tray .on { visibility: visible; }
+  .chest-tray li { padding: 9px 14px; border-radius: 7px 7px 3px 3px; background: linear-gradient(90deg, var(--brass), var(--brass-hi) 30%, var(--brass)); color: var(--brass-ink); font: 700 1.0625rem/1.2 var(--display); }
+  .chest-tray li::first-letter { text-transform: uppercase; }
 }
 
 /* Under pressure on phones: one plate opens and the others are squeezed */
