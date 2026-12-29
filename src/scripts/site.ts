@@ -45,7 +45,17 @@ function settle() {
   });
 }
 
+// On phones the spare weights hop once, to show they can be tapped.
+let hop = !calm && matchMedia('(max-width: 800px)').matches
+  ? gsap.to([...tray.children], { y: -7, duration: 0.22, ease: 'power2.out', yoyo: true, repeat: 1, stagger: 0.13, delay: 2 })
+  : null;
+
 function toggle(btn: HTMLButtonElement) {
+  if (hop) {
+    hop.kill();
+    gsap.set(all, { y: 0 });
+    hop = null;
+  }
   const flip = Flip.getState(all);
   const adding = btn.parentElement === tray;
   const home = adding ? pan : tray;

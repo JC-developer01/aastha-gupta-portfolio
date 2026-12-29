@@ -90,14 +90,14 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
             </div>
             <div class="dish" aria-hidden="true"></div>
           </div>
-        </div>
 
-        <div class="bench">
-          <p data-status aria-live="polite">Two of five weights are on. Add the rest to level the beam.</p>
-          <div class="tray" data-tray>
-            {weights.slice(startOn).map((w, i) => (
-              <button class="weight" data-i={i + startOn} style={`--w:${100 - (i + startOn) * 8}%`} aria-pressed="false"><b>{w.mark}</b><span>{w.text}</span></button>
-            ))}
+          <div class="bench">
+            <p data-status aria-live="polite">Two of five weights are on. Add the rest to level the beam.</p>
+            <div class="tray" data-tray>
+              {weights.slice(startOn).map((w, i) => (
+                <button class="weight" data-i={i + startOn} style={`--w:${100 - (i + startOn) * 8}%`} aria-pressed="false"><b>{w.mark}</b><span>{w.text}</span></button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
