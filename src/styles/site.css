@@ -214,7 +214,7 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
 .certs > div { background: var(--sheet); padding: 28px; border-left: 6px solid var(--brass); }
 .leaf, .front, .back { display: contents; }
 .back p { margin-top: 10px; }
-.flipper, .chest { display: none; }
+.flipper, .chest, .calling { display: none; }
 .skills div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding-block: 16px; border-top: 1px solid var(--rule); }
 
 .contact { overflow: hidden; background: var(--red); color: #fff; padding-block: clamp(72px, 10vw, 136px) 40px; }
@@ -290,6 +290,25 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
   .skills div { grid-template-columns: 1fr; gap: 4px; }
   .foot span { margin-left: 0; }
 }
+/* Contact on phones: a gold calling card with thumb-sized buttons */
+@media (max-width: 800px) {
+  /* Stamps start oversized; without this they widen the page and make it jump. */
+  main { overflow-x: clip; }
+  .contact { padding-block: 64px 24px; }
+  .contact h2 { font-size: clamp(2.6rem, 13vw, 5.4rem); }
+  .mail-line, .foot-in { display: none; }
+  .calling { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 480px; margin-top: 32px; padding: 20px 16px 16px; border-radius: 12px; color: var(--brass-ink); background: linear-gradient(105deg, var(--brass), var(--brass-hi) 38%, var(--brass)); }
+  .calling p { grid-column: 1 / -1; margin: 0; }
+  .calling-name { font: 800 1.75rem/1.1 var(--display); font-stretch: 85%; }
+  .calling-mail { font-size: clamp(0.9375rem, 4.4vw, 1.125rem); font-weight: 600; margin-bottom: 14px !important; overflow-wrap: anywhere; }
+  .calling a, .calling button { display: grid; place-items: center; min-height: 50px; padding: 0 8px; border: 1.5px solid var(--brass-ink); border-radius: 8px; background: none; color: inherit; font: 600 1rem/1.2 var(--body); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .calling .calling-write { grid-column: 1 / -1; background: var(--ink); border-color: var(--ink); color: #fff; }
+  .calling :focus-visible { outline-color: var(--ink); }
+  .foot { margin-top: 28px; align-items: center; justify-content: space-between; }
+  .foot a { padding-block: 10px; }
+  .foot span { margin-left: 0; }
+}
+@media (max-width: 340px) { .nav { gap: 12px; font-size: 0.875rem; } }
 /* Three cities on phones: one city at a time, with a coin that rolls between them */
 @media (max-width: 800px) {
   .route { --edge: clamp(16px, 3vw, 48px); padding-bottom: 64px; overflow: hidden; }

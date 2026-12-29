@@ -381,6 +381,30 @@ mm.add(`${MOTION} and (max-width: 800px)`, () => {
   ScrollTrigger.create({ trigger: '.chest-tray', start: 'top 85%', once: true, onEnter: () => dropTools(document.querySelector('[data-tools].on')!) });
 });
 
+/* ---------- Phones: calling card ---------- */
+mm.add(`${MOTION} and (max-width: 800px)`, () => {
+  // The card lands after the headline and rocks level, like a loaded pan.
+  gsap.from('[data-calling]', {
+    y: 120, rotation: -9, duration: 1.3, ease: 'elastic.out(1, 0.55)',
+    scrollTrigger: { trigger: '[data-calling]', start: 'top 92%' },
+  });
+});
+const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+let copyReset = 0;
+copyBtn.addEventListener('click', async () => {
+  const label = copyBtn.querySelector('span')!;
+  try {
+    await navigator.clipboard.writeText(copyBtn.dataset.copy!);
+    label.textContent = 'Copied';
+  } catch {
+    // Clipboard blocked: select the address so it can be copied by hand.
+    getSelection()?.selectAllChildren(document.querySelector('.calling-mail')!);
+    label.textContent = 'Address selected';
+  }
+  clearTimeout(copyReset);
+  copyReset = window.setTimeout(() => { label.textContent = 'Copy address'; }, 2200);
+});
+
 /* ---------- Competitions ---------- */
 mm.add(`${MOTION} and (min-width: 801px)`, () => {
   q('[data-bout] h3').forEach((h) =>

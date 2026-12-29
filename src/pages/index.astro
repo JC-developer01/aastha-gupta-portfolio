@@ -328,8 +328,15 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
     <footer class="contact" id="contact">
       <div class="wrap">
         <h2 data-drop><span class="sr">{closing}</span><span aria-hidden="true">{closing.split(' ').map((w) => <><span class="w">{[...w].map((c) => <i>{c}</i>)}</span>{' '}</>)}</span></h2>
-        <p><a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a></p>
-        <p class="foot"><a href={contact.linkedin} rel="noopener">LinkedIn</a><a href="#top">Back to the top</a><span>Bengaluru, India</span></p>
+        <p class="mail-line"><a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <div class="calling" data-calling>
+          <p class="calling-name">Aastha Gupta</p>
+          <p class="calling-mail">{contact.email}</p>
+          <a class="calling-write" href={`mailto:${contact.email}`}>Write an email</a>
+          <button type="button" data-copy={contact.email}><span aria-live="polite">Copy address</span></button>
+          <a href={contact.linkedin} rel="noopener">LinkedIn</a>
+        </div>
+        <p class="foot"><a class="foot-in" href={contact.linkedin} rel="noopener">LinkedIn</a><a href="#top">Back to the top</a><span>Bengaluru, India</span></p>
       </div>
     </footer>
 
