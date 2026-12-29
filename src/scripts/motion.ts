@@ -51,8 +51,31 @@ q('[data-chart]').forEach((chart) => {
   );
   if (!calm()) {
     const current = () => data[tabs.findIndex((t) => t.getAttribute('aria-pressed') === 'true')];
-    ScrollTrigger.create({ trigger: chart, start: 'top 80%', once: true, onEnter: () => show(current()) });
+    // Waits until the chart is really on screen, so on phones the second card races when it is swiped in.
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      show(current());
+    }, { threshold: 0.6 });
+    seen.observe(chart);
   }
+});
+
+/* ---------- Phones: the reports are a deck you swipe ---------- */
+const deck = document.querySelector<HTMLElement>('[data-deck]')!;
+const cards = q('[data-issue]', deck);
+const pages = q<HTMLButtonElement>('[data-pager] button');
+const cardLeft = (i: number) => cards[i].offsetLeft - cards[0].offsetLeft;
+deck.addEventListener('scroll', () => {
+  // On tablets the deck runs out before card two reaches the left edge, so use whichever is shorter.
+  const end = Math.min(cardLeft(1), deck.scrollWidth - deck.clientWidth);
+  const at = deck.scrollLeft > end / 2 ? 1 : 0;
+  pages.forEach((p, i) => p.setAttribute('aria-pressed', String(i === at)));
+}, { passive: true });
+pages.forEach((p, i) => p.addEventListener('click', () => deck.scrollTo({ left: cardLeft(i), behavior: calm() ? 'auto' : 'smooth' })));
+mm.add(`${MOTION} and (max-width: 800px)`, () => {
+  // One slide in from the side, to show that the deck moves sideways.
+  gsap.from(cards, { x: 90, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: deck, start: 'top 80%' } });
 });
 
 /* ---------- Journey: a coin rolls from Rand to Rupee ----------
@@ -72,13 +95,6 @@ mm.add(MOTION, () => {
     '--fill': '106%', ease: 'none',
     scrollTrigger: { trigger: '[data-molten]', start: 'top 85%', end: 'top 25%', scrub: 0.5 },
   });
-  q('[data-issue]').forEach((card, i) =>
-    gsap.from(card, {
-      y: i ? 140 : 70, rotation: i ? 4 : -4, transformOrigin: i ? '0% 100%' : '100% 100%', ease: 'none',
-      scrollTrigger: { trigger: '.issues', start: 'top 95%', end: 'top 35%', scrub: 0.6 },
-    }),
-  );
-
   // Hallmarks: each punch comes down hard and the text jolts.
   q('[data-punch]').forEach((el, i) => {
     const text = el.nextElementSibling;
@@ -87,6 +103,15 @@ mm.add(MOTION, () => {
       .fromTo(el, { scale: 0.9 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1.2, 0.35)' })
       .from(text, { x: 14, duration: 0.5, ease: 'elastic.out(1, 0.4)' }, '<');
   });
+});
+
+mm.add(`${MOTION} and (min-width: 801px)`, () => {
+  q('[data-issue]').forEach((card, i) =>
+    gsap.from(card, {
+      y: i ? 140 : 70, rotation: i ? 4 : -4, transformOrigin: i ? '0% 100%' : '100% 100%', ease: 'none',
+      scrollTrigger: { trigger: '.issues', start: 'top 95%', end: 'top 35%', scrub: 0.6 },
+    }),
+  );
 });
 
 mm.add(`${MOTION} and (min-width: 801px) and (min-height: 560px)`, () => {

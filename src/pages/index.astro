@@ -93,7 +93,7 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
             <h2 data-molten>The Assay</h2>
             <p>An assay tests what a metal is really worth. I do the same with companies, two at a time, in interactive reports you can adjust yourself.</p>
           </header>
-          <div class="issues">
+          <div class="issues" data-deck>
             {reports.map((r) => (
               <article class="issue" data-issue style={`--a:${r.a.color};--b:${r.b.color}`}>
                 <h3><span class="ca">{r.a.name}</span> <i>vs</i> <span class="cb">{r.b.name}</span></h3>
@@ -113,6 +113,9 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
                 <p class="inside">{r.inside}</p>
               </article>
             ))}
+          </div>
+          <div class="pager" data-pager>
+            {reports.map((r, i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{r.a.name} vs {r.b.name}</button>)}
           </div>
           <p class="note">FY26 figures as published in each report, where sources and methods are listed. Student analysis, not investment advice.</p>
         </div>
