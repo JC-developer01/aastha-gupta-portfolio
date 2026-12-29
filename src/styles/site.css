@@ -144,6 +144,7 @@ h1 { display: flex; justify-content: space-between; font-size: clamp(3rem, 14vw,
 .downward .coin { position: absolute; top: 0; left: -20px; width: 43px; height: 43px; font-size: 1.25rem; }
 
 /* ---------- Leadership ---------- */
+.roll { display: none; }
 .lead { background: var(--sheet); padding-block: clamp(72px, 10vw, 136px); }
 .feature { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 52px; }
 .feature h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 16px; }
@@ -288,11 +289,57 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
   .note { margin-top: 10px; font-size: 0.8125rem; line-height: 1.45; }
 }
 @media (max-width: 600px) {
-  .roles, .games { grid-template-columns: 1fr; gap: 28px; }
-  .games { gap: 16px; }
   .skills div { grid-template-columns: 1fr; gap: 4px; }
   .foot span { margin-left: 0; }
 }
+/* In front of the room on phones: a swipeable gallery */
+@media (max-width: 800px) {
+  .lead { padding-block: 60px; }
+  .lead .feature, .lead .pair, .lead .rally { display: none; }
+  .roll { display: block; margin-top: 24px; }
+  .reel {
+    --edge: clamp(16px, 3vw, 48px);
+    display: flex; gap: 12px; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); scroll-padding-inline: var(--edge);
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .reel::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 min(84%, 380px); scroll-snap-align: start; }
+  .slide.wide { flex-basis: min(122%, 560px); scroll-snap-align: end; }
+  .shot { overflow: hidden; border-radius: 14px; aspect-ratio: 1; }
+  .wide .shot { aspect-ratio: auto; height: min(84vw - 27px, 380px); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .slide figcaption { margin-top: 10px; }
+  .reel-bar { position: relative; height: 3px; border-radius: 3px; background: #cfdad4; margin: 18px 62px 0 0; }
+  .reel-bar i { position: absolute; inset: 0; border-radius: inherit; background: var(--red); transform: scaleX(0.2); transform-origin: left; }
+  .reel-bar span { position: absolute; right: -62px; top: -0.75em; font-weight: 600; font-size: 0.9375rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .parts { display: grid; margin-top: 26px; }
+  .parts > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s; }
+  .parts > .on { opacity: 1; visibility: visible; transform: none; }
+  .parts h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .chosen { display: grid; grid-template-columns: 1fr 1.05fr; gap: 20px; align-items: center; margin-top: 26px; padding-block: 20px; border-block: 1px solid var(--rule); max-width: 480px; }
+  .chosen p { font-size: 0.9375rem; line-height: 1.4; }
+  .chosen b { display: block; font: 800 2.5rem/1.05 var(--display); font-stretch: 78%; letter-spacing: -0.03em; color: var(--red); }
+  .chosen .odds { margin: 0; width: 100%; }
+  .roles { grid-template-columns: 1fr 1fr; gap: 22px 18px; margin-top: 30px; }
+  .roles dt { font-size: 1.0625rem; }
+  .roles dd { font-size: 0.9375rem; line-height: 1.4; }
+}
+
+/* Off the books on phones: a 2 by 2 board, each scene on its own ground */
+@media (max-width: 600px) {
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+  .games li { padding: 0 14px 16px; border-radius: 14px; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .games svg { width: calc(100% + 28px); margin: 0 -14px 14px; padding: 12px 10px 10px; background: var(--ground); }
+  .games li:nth-child(1) { --ground: #f1d98f; }
+  .games li:nth-child(2) { --ground: #c5dfe6; }
+  .games li:nth-child(3) { --ground: #f0c9c6; }
+  .games li:nth-child(4) { --ground: #bfdcc3; }
+  .games .thin { stroke: #4c6158; }
+  .games .lane:not(.win) { fill: #6f8a93; }
+  .games h3 { font-size: 1.1875rem; }
+  .games p { font-size: 0.875rem; line-height: 1.42; }
+}
+
 /* Under pressure on phones: one plate opens and the others are squeezed */
 @media (max-width: 800px) {
   .bouts { margin: 26px 0 72px; border: 0; display: grid; gap: 5px; }

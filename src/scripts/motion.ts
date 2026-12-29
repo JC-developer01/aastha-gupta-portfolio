@@ -175,10 +175,14 @@ mm.add(MOTION, () => {
     clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
     scrollTrigger: { trigger: '[data-wide]', start: 'top 90%', end: 'top 25%', scrub: 0.5 },
   });
-  gsap.timeline({ scrollTrigger: { trigger: '[data-odds]', start: 'top 85%' } })
-    .from('.odds circle', { scale: 0, transformOrigin: '50% 50%', duration: 0.35, stagger: { amount: 0.9, grid: [10, 14], from: 'start' }, ease: 'back.out(2)' })
-    .from('.odds .on', { fill: '#c3d0c9', duration: 0.25, stagger: 0.08 })
-    .to('.odds .on', { scale: 1.45, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.08, ease: 'elastic.out(1, 0.4)' }, '<');
+  // There are two dot grids, one per layout. Only the one on screen is animated.
+  q<SVGElement>('[data-odds]').filter((grid) => grid.getClientRects().length).forEach((grid) => {
+    const chosen = grid.querySelectorAll('.on');
+    gsap.timeline({ scrollTrigger: { trigger: grid, start: 'top 85%' } })
+      .from(grid.querySelectorAll('circle'), { scale: 0, transformOrigin: '50% 50%', duration: 0.35, stagger: { amount: 0.9, grid: [10, 14], from: 'start' }, ease: 'back.out(2)' })
+      .from(chosen, { fill: '#c3d0c9', duration: 0.25, stagger: 0.08 })
+      .to(chosen, { scale: 1.45, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.08, ease: 'elastic.out(1, 0.4)' }, '<');
+  });
 
   /* ---------- Research: strata slide into line while the title is read ---------- */
   q('.strata i').forEach((band, i) =>
@@ -246,6 +250,46 @@ mm.add(MOTION, () => {
   });
 
   return () => off.forEach((f) => f());
+});
+
+/* ---------- Phones: photo gallery ---------- */
+const reel = document.querySelector<HTMLElement>('[data-reel]')!;
+const slides = q('[data-slide]', reel);
+const parts = q('[data-part]');
+const reelFill = document.querySelector<HTMLElement>('[data-reel-fill]')!;
+const reelCount = document.querySelector<HTMLElement>('[data-reel-count]')!;
+const syncReel = () => {
+  const room = reel.scrollWidth - reel.clientWidth;
+  if (room <= 0) return;
+  const middle = reel.scrollLeft + reel.clientWidth / 2;
+  let near = 0;
+  let best = Infinity;
+  slides.forEach((slide, i) => {
+    const from = slide.offsetLeft - reel.offsetLeft;
+    const gap = Math.max(from - middle, middle - (from + slide.offsetWidth), 0);
+    if (gap < best) { best = gap; near = i; }
+    // The picture drifts inside its frame as the frame moves past.
+    const drift = gsap.utils.clamp(-1, 1, (from + slide.offsetWidth / 2 - middle) / reel.clientWidth);
+    const img = slide.querySelector('img')!;
+    gsap.set(img, { xPercent: calm() ? 0 : drift * -6, scale: Number(img.dataset.zoom) });
+  });
+  reelFill.style.transform = `scaleX(${(1 + (reel.scrollLeft / room) * (slides.length - 1)) / slides.length})`;
+  reelCount.textContent = `${near + 1} / ${slides.length}`;
+  parts.forEach((part, i) => part.classList.toggle('on', i === Number(slides[near].dataset.role)));
+};
+reel.addEventListener('scroll', syncReel, { passive: true });
+new ResizeObserver(syncReel).observe(reel);
+mm.add(`${MOTION} and (max-width: 800px)`, () => {
+  gsap.from(slides, { x: 110, rotation: 3, duration: 0.9, stagger: 0.09, ease: 'power3.out', scrollTrigger: { trigger: reel, start: 'top 82%' } });
+});
+mm.add(`${MOTION} and (max-width: 600px)`, () => {
+  // The four sports tiles are dealt out from the middle of the board.
+  q('[data-game]').forEach((tile, i) =>
+    gsap.from(tile, {
+      x: i % 2 ? -70 : 70, y: i < 2 ? 70 : -70, rotation: i % 2 ? -8 : 8, scale: 0.8,
+      duration: 0.7, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.games', start: 'top 80%' },
+    }),
+  );
 });
 
 /* ---------- Competitions ---------- */

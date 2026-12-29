@@ -18,6 +18,13 @@ const researchTitle = 'Mapping Differences in the Use of Financial Services Acro
 const closing = 'Have a company worth weighing?';
 const lit = [5, 11, 2, 8, 13, 0, 9, 4, 12, 6]; // one chosen dot in each row of 14
 const tape = skills.filter((g) => g.group !== 'Languages').map((g) => g.items.split(', '));
+const slides = [
+  { img: session, role: 0, at: '4%', text: 'Leading a fellowship session', alt: 'Aastha holding up handouts while leading a Millennium Fellowship session in a classroom' },
+  { img: speaking, role: 0, at: '40%', text: 'Opening up the discussion', alt: 'Aastha gesturing as she speaks to students during a fellowship session' },
+  { img: cohort, role: 0, at: '50%', zoom: 1.5, from: '45% 100%', text: 'A group activity with the cohort', alt: 'Students taking part in a group activity during a fellowship session' },
+  { img: peer, role: 1, at: '22%', text: 'A session on values and beliefs', alt: 'Aastha presenting a slide on values and beliefs across the lifespan to a class' },
+  { img: rally, role: 1, at: '50%', text: 'The mental health rally', alt: 'Students and staff at the mental health rally, holding signs reading Care for all, stronger we stand', wide: true },
+];
 const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b)) * 100;
 ---
 <!doctype html>
@@ -159,6 +166,35 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
       <section class="lead" id="leadership">
         <div class="wrap">
           <h2>In front of the room</h2>
+
+          {/* Phones only: the same photos and roles as a swipeable gallery */}
+          <div class="roll">
+            <div class="reel" data-reel tabindex="0" role="region" aria-label="Photo gallery, swipe or scroll sideways">
+              {slides.map((s) => (
+                <figure class={s.wide ? 'slide wide' : 'slide'} data-slide data-role={s.role}>
+                  <div class="shot"><Image src={s.img} alt={s.alt} widths={[480, 800, 1200]} sizes={s.wide ? '520px' : '460px'} style={`object-position:${s.at} 50%;transform-origin:${s.from ?? '50% 50%'}`} data-zoom={s.zoom ?? 1.13} /></div>
+                  <figcaption>{s.text}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div class="reel-bar" aria-hidden="true"><i data-reel-fill></i><span data-reel-count>1 / {slides.length}</span></div>
+            <div class="parts">
+              <div class="on" data-part>
+                <h3>Campus Director, Millennium Fellowship</h3>
+                <p>I coordinate Yeshwanthpur Cohort A for the Class of 2026, run by the Millennium Campus Network and United Nations Academic Impact.</p>
+              </div>
+              <div data-part>
+                <h3>Peer Educator, Centre for Counselling and Health Services</h3>
+                <p>I take psycho-education sessions for classes at Christ University, and joined the centre’s mental health rally.</p>
+              </div>
+            </div>
+            <div class="chosen">
+              <p><b>5,500+</b> fellows chosen from 76,000+ applicants. That’s about 1 in 14.</p>
+              <svg class="odds" data-odds viewBox="0 0 280 200" aria-hidden="true">
+                {lit.map((on, y) => Array.from({ length: 14 }, (_, x) => <circle cx={10 + x * 20} cy={10 + y * 20} r="6" class={x === on ? 'on' : ''} />))}
+              </svg>
+            </div>
+          </div>
 
           <div class="feature">
             <div class="frame" data-frame><Image src={session} alt="Aastha holding up handouts while leading a Millennium Fellowship session in a classroom" widths={[480, 800, 1200]} sizes="(max-width: 800px) 92vw, 58vw" /></div>
