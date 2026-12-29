@@ -338,6 +338,13 @@ mm.add(`${MOTION} and (max-width: 800px)`, () => {
   gsap.from(slides, { x: 110, rotation: 3, duration: 0.9, stagger: 0.09, ease: 'power3.out', scrollTrigger: { trigger: reel, start: 'top 82%' } });
 });
 mm.add(`${MOTION} and (max-width: 600px)`, () => {
+  // Research: the layers are laid down one by one, from alternate sides.
+  q('[data-slab]').forEach((slab, i) =>
+    gsap.fromTo(slab, { xPercent: i % 2 ? 100 : -100 }, {
+      xPercent: 0, ease: 'power2.out',
+      scrollTrigger: { trigger: slab.closest('.slabs'), start: () => `top+=${slab.offsetTop} 98%`, end: () => `top+=${slab.offsetTop} 66%`, scrub: 0.5, invalidateOnRefresh: true },
+    }),
+  );
   // The four sports tiles are dealt out from the middle of the board.
   q('[data-game]').forEach((tile, i) =>
     gsap.from(tile, {

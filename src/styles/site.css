@@ -175,6 +175,8 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
 .strata i:nth-child(4) { background: #e1ba52; }
 .strata i:nth-child(5) { background: #dbb043; }
 
+.slabs { display: none; }
+
 /* ---------- Competitions and sport ---------- */
 .bouts { margin: 40px 0 clamp(72px, 9vw, 120px); border-top: 2px solid var(--ink); }
 .bouts li { position: relative; display: grid; grid-template-columns: 1.3fr 0.7fr 1.2fr; gap: 28px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--rule); transition: padding 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s; }
@@ -340,6 +342,25 @@ dt { font: 700 1.1875rem/1.25 var(--display); }
   .roles { grid-template-columns: 1fr 1fr; gap: 22px 18px; margin-top: 30px; }
   .roles dt { font-size: 1.0625rem; }
   .roles dd { font-size: 0.9375rem; line-height: 1.4; }
+}
+
+/* Research on phones: the title is built from the layers themselves */
+@media (max-width: 600px) {
+  .research { padding: 0; background: var(--ink); }
+  .research .strata, .research .wrap { display: none; }
+  .slabs { display: block; position: relative; overflow: hidden; }
+  .slabs h2 { margin: 0; font-size: 1.625rem; font-stretch: 78%; }
+  .slabs h2 .slab { letter-spacing: -0.03em; }
+  .slab { display: block; padding: 9px 16px 10px; white-space: nowrap; }
+  .slab.fit { font-size: calc((100vw - 32px) / var(--fit)); line-height: 1; }
+  .slabs p.slab { font-size: 1.0625rem; line-height: 1.5; max-width: none; white-space: normal; }
+  .slabs p.slab:first-child { padding-block: 40px 12px; background: #f8e8b6; }
+  .slabs p.slab:last-child { padding-block: 20px 44px; background: #d3a63a; }
+  .slabs h2 .slab:nth-child(1) { background: #f3dc97; }
+  .slabs h2 .slab:nth-child(2) { background: #eed27f; }
+  .slabs h2 .slab:nth-child(3) { background: #e8c566; }
+  .slabs h2 .slab:nth-child(4) { background: #e1ba52; }
+  .slabs h2 .slab:nth-child(5) { background: #dab047; line-height: 0.86; padding-block: 12px 18px; }
 }
 
 /* Off the books on phones: a 2 by 2 board, each scene on its own ground */

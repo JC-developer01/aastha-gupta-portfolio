@@ -15,6 +15,14 @@ const startOn = 2; // weights already on the pan when the page opens
 const description =
   'Aastha Gupta is a B.Com student at Christ University, Bengaluru. Read her company analyses of DMart vs Trent and Titan vs Kalyan.';
 const researchTitle = 'Mapping Differences in the Use of Financial Services Across Socio-Economic Strata';
+// The same title cut into lines for phones. fit is each line's width in ems, so it fills the screen.
+const titleLayers = [
+  { text: 'Mapping Differences', fit: 7.42 },
+  { text: 'in the Use of' },
+  { text: 'Financial Services', fit: 6.28 },
+  { text: 'Across Socio-Economic', fit: 8.31 },
+  { text: 'Strata', fit: 1.98 },
+];
 const closing = 'Have a company worth weighing?';
 const lit = [5, 11, 2, 8, 13, 0, 9, 4, 12, 6]; // one chosen dot in each row of 14
 const tape = skills.filter((g) => g.group !== 'Languages').map((g) => g.items.split(', '));
@@ -241,6 +249,14 @@ const pct = (v: number, m: { a: number; b: number }) => (v / Math.max(m.a, m.b))
           <p>Research paper, in progress</p>
           <h2>{researchTitle.split(' ').map((w) => <><span data-word>{w}</span>{' '}</>)}</h2>
           <p>Who uses which financial products, and who gets left out? I’m using surveys and quantitative research to find out.</p>
+        </div>
+        {/* Phones only: every layer carries its own line */}
+        <div class="slabs">
+          <p class="slab" data-slab>Research paper, in progress</p>
+          <h2>
+            {titleLayers.map((l) => <><span class={l.fit ? 'slab fit' : 'slab'} data-slab style={l.fit ? `--fit:${l.fit}` : undefined}>{l.text}</span>{' '}</>)}
+          </h2>
+          <p class="slab" data-slab>Who uses which financial products, and who gets left out? I’m using surveys and quantitative research to find out.</p>
         </div>
       </section>
 
